@@ -22,14 +22,22 @@ aiDB 是一個基於 3-Layer Architecture 的自動化資料收集與分析系�
    pip install -r requirements.txt
    ```
 
-2. **設定環境變數**
-   複製 `.env.example` 為 `.env` 並填入資料庫與 Ollama 設定。
+2. **啟動資料庫 (推薦使用 Docker)**
+   由於需要 `pgvector` extension，最簡單的方式是使用我們提供的 `docker-compose.yml` (位於 `utils/postgresql/`)：
+   ```bash
+   # 請確保已安裝 Docker Desktop (Windows) 並開啟 WSL 整合
+   # 注意：需加上 --env-file .env 以確保正確讀取密碼設定
+   docker-compose -f utils/postgresql/docker-compose.yml --env-file .env up -d
+   ```
+   這會啟動一個包含 `pgvector` 的 PostgreSQL 實例 (Port 5432)。
+
+3. **設定環境變數**
+   複製 `.env.example` 為 `.env` 並填入設定。若使用 Docker，預設設定即可運作。
    ```bash
    cp .env.example .env
    ```
 
-3. **初始化資料庫**
-   此指令會建立 `aidb` 資料庫、啟用 vector extension 並建立所需 Tables。
+4. **初始化資料庫 Schema**
    ```bash
    python execution/db_init.py
    ```
@@ -51,6 +59,23 @@ aiDB 是一個基於 3-Layer Architecture 的自動化資料收集與分析系�
 ```bash
 python execution/scheduler.py
 ```
+
+### 4. WSL 連線設定 (如適用)
+若您在 Windows 上運行 Ollama，但在 WSL 中運行 aiDB，需進行以下設定讓 WSL 能連線到 Windows 的 Ollama：
+
+1. **Windows 端設定 Environment Variable**:
+   - 設定系統環境變數 `OLLAMA_HOST` 為 `0.0.0.0`。
+   - 重新啟動 Ollama (Quit from tray and run `ollama serve` or open app)。
+2. **WSL 端修改 .env**:
+   - 修改 `.env` 中的 `OLLAMA_HOST`:
+     ```bash
+     # 方法 1: 使用 host.docker.internal (若有安裝 Docker Desktop)
+     OLLAMA_HOST=http://host.docker.internal:11434
+     
+     # 方法 2: 使用 Windows IP (Nameserver IP)
+     # 可在 WSL 執行 `cat /etc/resolv.conf` 查看 nameserver
+     OLLAMA_HOST=http://<YOUR_NAMESERVER_IP>:11434
+     ```
 
 ## 專案結構
 - `directives/`: 操作指令 (SOP) 與說明文件。

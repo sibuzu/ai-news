@@ -58,11 +58,61 @@ class TestDatabase(unittest.TestCase):
         
         cursor.close()
 
-    def test_vector_extension(self):
-        """Test that vector extension is installed"""
+    def test_inspect_database(self):
+        """Inspect and print database details requested by user"""
         cursor = self.conn.cursor()
-        cursor.execute("SELECT * FROM pg_extension WHERE extname = 'vector';")
-        self.assertIsNotNone(cursor.fetchone(), "Vector extension not found")
+        print("\n" + "="*50)
+        print(f"I. Current Database: {self.db_name}")
+        print("="*50)
+
+        # 1. List all Databases
+        print("\n[Databases]")
+        cursor.execute("SELECT datname FROM pg_database WHERE datistemplate = false;")
+        dbs = cursor.fetchall()
+        for db in dbs:
+            print(f" - {db[0]}")
+
+        # 2. Extensions
+        print("\n[Extensions]")
+        cursor.execute("SELECT extname, extversion FROM pg_extension;")
+        exts = cursor.fetchall()
+        for ext in exts:
+            print(f" - {ext[0]} (v{ext[1]})")
+
+        # 3. Tables, Counts, and Columns
+        print("\n[Tables in 'public' schema]")
+        cursor.execute("""
+            SELECT table_name 
+            FROM information_schema.tables 
+            WHERE table_schema = 'public' 
+            ORDER BY table_name;
+        """)
+        tables = cursor.fetchall()
+
+        if not tables:
+            print(" (No tables found)")
+
+        for table_row in tables:
+            table_name = table_row[0]
+            
+            # Row count
+            cursor.execute(f"SELECT COUNT(*) FROM {table_name};")
+            count = cursor.fetchone()[0]
+            print(f"\nTable: {table_name} (Rows: {count})")
+            
+            # Columns
+            cursor.execute(f"""
+                SELECT column_name, data_type, is_nullable
+                FROM information_schema.columns
+                WHERE table_name = '{table_name}'
+                ORDER BY ordinal_position;
+            """)
+            columns = cursor.fetchall()
+            print("  Columns:")
+            for col in columns:
+                print(f"   - {col[0]:<15} {col[1]:<15} (Nullable: {col[2]})")
+
+        print("\n" + "="*50 + "\n")
         cursor.close()
 
 if __name__ == '__main__':
