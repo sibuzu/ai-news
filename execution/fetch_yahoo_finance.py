@@ -52,6 +52,17 @@ def fetch_news(tickers):
             for item in news:
                 title = item.get("title")
                 link = item.get("link")
+                
+                # yfinance news structure can be nested in 'content'
+                if not title and "content" in item:
+                    content_data = item["content"]
+                    title = content_data.get("title")
+                    link = content_data.get("clickThroughUrl") or content_data.get("canonicalUrl")
+
+                # Ensure title and link are strings (handles cases where they might be dicts or other objects)
+                if title: title = str(title)
+                if link: link = str(link)
+
                 publisher = item.get("publisher")
                 published = item.get("providerPublishTime") # timestamp
                 uuid = item.get("uuid")

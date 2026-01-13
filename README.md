@@ -29,7 +29,9 @@ aiDB 是一個基於 3-Layer Architecture 的自動化資料收集與分析系�
    # 注意：需加上 --env-file .env 以確保正確讀取密碼設定
    docker-compose -f utils/postgresql/docker-compose.yml --env-file .env up -d
    ```
-   這會啟動一個包含 `pgvector` 的 PostgreSQL 實例 (Port 5432)。
+   這會啟動：
+   - **PostgreSQL**: Port 5432 (包含 `pgvector`)
+   - **Adminer**: Port 8080 (輕量級 Web 管理介面)
 
 3. **設定環境變數**
    複製 `.env.example` 為 `.env` 並填入設定。若使用 Docker，預設設定即可運作。

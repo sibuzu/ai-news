@@ -28,9 +28,21 @@ class TestGoogleNews(unittest.TestCase):
             
             # Should have at least one item usually, but not guaranteed
             items = channel.findall("item")
+            print(f"\n{'='*20} Google News Verification {'='*20}")
+            print(f"Keyword: {keyword}")
+            print(f"Items found: {len(items)}")
+            
             if len(items) > 0:
+                print("-" * 30)
+                # Print first 3 items
+                for i, item in enumerate(items[:3]):
+                    title = item.find("title").text if item.find("title") is not None else "No Title"
+                    link = item.find("link").text if item.find("link") is not None else "No Link"
+                    print(f"[{i+1}] {title}\n    Link: {link}")
+                    
                 title = items[0].find("title")
                 self.assertIsNotNone(title)
+            print("="*60 + "\n")
         
         except requests.exceptions.RequestException as e:
             print(f"\n[WARNING] Google News fetch failed: {e}")

@@ -3,15 +3,16 @@
 **Goal**: Fetch global news for specific keywords from Google News (RSS).
 
 **Inputs**:
-- List of keywords (e.g., "AI", "NVIDIA", "台積電").
+- Configuration file: `aiDB_config.json` (key: `google_keywords`).
 - Region/Language settings (Default: TW/zh-Hant).
 
 **Tools**:
 - `execution/fetch_google_news.py`
 
 **Process**:
-1. Retrieve target keywords.
-2. For each keyword:
+1. Load configuration from `aiDB_config.json`.
+2. Retrieve target keywords.
+3. For each keyword:
     a. Construct RSS URL: `https://news.google.com/rss/search?q={KEYWORD}&hl=zh-TW&gl=TW&ceid=TW:zh-Hant`
     b. Parse RSS feed (XML).
     c. Extract title, link, pubDate.
