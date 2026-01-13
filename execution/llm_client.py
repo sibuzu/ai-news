@@ -52,14 +52,26 @@ class LLMClient:
             # Direct summary
             return self._call_generate(text, model, is_partial=False)
 
-    def _call_generate(self, text, model, is_partial=False):
+    def _call_generate(self, text, model, is_partial=False, format=None):
         """Internal method to call Ollama content generation."""
         url = f"{self.base_url}/generate"
         
         if is_partial:
             prompt = f"請將以下片段內容摘要重點，保留關鍵數據與資訊：\n\n{text}"
         else:
-            prompt = f"請將以下內容摘要成約 300 字的繁體中文摘要，重點在於投資、科技、AI 或加密貨幣等相關資訊：\n\n{text}"
+            if format == "json":
+                # Prompt tuning for JSON
+                prompt = f"""請閱讀以下內容，並回傳一個 JSON 物件，格式如下：
+{{
+    "summary": "約 300 字的繁體中文摘要，重點在於投資、科技、AI 或加密貨幣等相關資訊",
+    "keywords": ["關鍵字1", "關鍵字2", ...]
+}}
+
+內容：
+{text}
+"""
+            else:
+                prompt = f"請將以下內容摘要成約 300 字的繁體中文摘要，重點在於投資、科技、AI 或加密貨幣等相關資訊：\n\n{text}"
         
         payload = {
             "model": model,
@@ -69,6 +81,9 @@ class LLMClient:
                 "num_ctx": self.num_ctx
             }
         }
+
+        if format:
+            payload["format"] = format
         
         try:
             response = requests.post(url, json=payload)

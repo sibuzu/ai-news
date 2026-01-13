@@ -1,26 +1,15 @@
 {
     "yahoo_targets": [
-        "AAPL",
+        "2330.TW",
         "NVDA",
         "TSM",
-        "2330.TW",
+        "AAPL",
         "MSFT",
         "GOOGL"
     ],
-    "google_keywords": [
-        "Artificial Intelligence",
-        "Generative AI",
-        "NVIDIA",
-        "TSMC",
-        "Crypto",
-        "Bitcoin",
-        "台積電",
-        "人工智慧",
-        "聯發科",
-        "聯準會"
-    ],
-    "scheduler": {
-        "yahoo_time": "08:00",
-        "google_time": "08:10"
-    }
+    "skip_domains": [
+        "investors.com",
+        "barrons.com",
+        "wsj.com"
+    ]
 }

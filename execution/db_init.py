@@ -69,43 +69,19 @@ def init_schema():
         print("Enabling 'vector' extension...")
         cursor.execute("CREATE EXTENSION IF NOT EXISTS vector;")
         
-        # Sources Table
-        print("Creating table 'sources'...")
-        cursor.execute("""
-            CREATE TABLE IF NOT EXISTS sources (
-                id SERIAL PRIMARY KEY,
-                name TEXT NOT NULL UNIQUE,
-                type TEXT NOT NULL,
-                base_url TEXT,
-                config JSONB DEFAULT '{}'::jsonb,
-                created_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP
-            );
-        """)
-
         # Items Table
-        print("Creating table 'items'...")
+        print("Creating table 'data'...")
         cursor.execute("""
-            CREATE TABLE IF NOT EXISTS items (
+            CREATE TABLE IF NOT EXISTS data (
                 id SERIAL PRIMARY KEY,
-                source_id INTEGER REFERENCES sources(id),
+                source TEXT,
                 title TEXT,
+                keywords TEXT[],
+                summary TEXT,
                 url TEXT,
-                content TEXT,
-                published_at TIMESTAMP WITH TIME ZONE,
                 hash TEXT UNIQUE,
                 metadata JSONB DEFAULT '{}'::jsonb,
-                created_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP
-            );
-        """)
-
-        # Summaries Table
-        print("Creating table 'summaries'...")
-        cursor.execute("""
-            CREATE TABLE IF NOT EXISTS summaries (
-                id SERIAL PRIMARY KEY,
-                item_id INTEGER REFERENCES items(id) ON DELETE CASCADE,
-                summary TEXT NOT NULL,
-                model_name TEXT,
+                published_at TIMESTAMP WITH TIME ZONE,
                 created_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP
             );
         """)
@@ -115,7 +91,7 @@ def init_schema():
         cursor.execute(f"""
             CREATE TABLE IF NOT EXISTS vectors (
                 id SERIAL PRIMARY KEY,
-                item_id INTEGER REFERENCES items(id) ON DELETE CASCADE,
+                data_id INTEGER REFERENCES data(id) ON DELETE CASCADE,
                 embedding vector({EMBEDDING_DIM}),
                 model_name TEXT,
                 created_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP
