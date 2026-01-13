@@ -16,19 +16,20 @@ class TestLLM(unittest.TestCase):
 
     def test_generate_summary_connection(self):
         """Test simple generation to check connectivity (not model performance)"""
-        # Use a very simple prompt to save time/compute
-        # Note: This test requires Ollama to be running.
-        # We handle failures gracefully if Ollama is down? 
-        # Ideally, we want to know if it's down.
-        # But we only fail if it's a code error, or maybe we skip if offline.
+        input_text = "你是什麼模型? 什麼版本?"
         
         try:
-            summary = self.client.generate_summary("This is a test.", model="gemma3:27b-it-qat") 
-            # If the specific model is missing, this might fail. 
-            # Users might have different models.
-            # But the requirement said gemma3:27b-it-qat.
+            print(f"\n{'='*20} LLM TEST {'='*20}")
+            print(f"Input Text: {input_text}")
+            
+            summary = self.client.generate_summary(input_text, model="gemma3:27b-it-qat") 
+            
             if summary is None:
                 print("\n[WARNING] LLM Generation failed (connection error?).")
+            else:
+                print(f"Generated Summary: {summary}")
+            print(f"{'='*50}\n")
+                
         except Exception as e:
             self.fail(f"LLM generation raised exception: {e}")
 
