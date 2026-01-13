@@ -1,0 +1,21 @@
+{
+    "yahoo_targets": [
+        "AAPL",
+        "NVDA",
+        "TSM",
+        "2330.TW",
+        "MSFT",
+        "GOOGL"
+    ],
+    "google_keywords": [
+        "人工智慧",
+        "台積電",
+        "NVIDIA",
+        "加密貨幣",
+        "生成式AI"
+    ],
+    "scheduler": {
+        "yahoo_time": "08:00",
+        "google_time": "08:10"
+    }
+}

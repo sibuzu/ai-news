@@ -1,0 +1,11 @@
+psycopg2-binary
+pgvector
+ollama
+requests
+beautifulsoup4
+pypdf
+python-docx
+python-pptx
+apscheduler
+python-dotenv
+yfinance
