@@ -8,43 +8,53 @@ from bs4 import BeautifulSoup
 # Add execution directory to path to import LLMClient
 sys.path.append(os.path.join(os.path.dirname(__file__), '../execution'))
 from llm_client import LLMClient
+from fetch_common import fetch_html
 
 # Suppress InsecureRequestWarning
 urllib3.disable_warnings(urllib3.exceptions.InsecureRequestWarning)
 
 def get_content(url):
-    # Use headers that mimics a real browser (copied from successful curl/browser)
-    headers = {
-        'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36',
-        'Accept': 'text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8',
-        'Accept-Language': 'en-US,en;q=0.9',
-        'Referer': 'https://www.google.com/'
-    }
+    print(f"Fetching URL: {url}")
+    url = url.strip()
+    
+    # Use shared fetcher
+    html_content = fetch_html(url)
+    if not html_content:
+        print("Failed to fetch content (fetch_html returned None).")
+        return None
+        
     try:
-        print(f"Fetching URL: {url}")
-        url = url.strip()
-        
-        session = requests.Session()
-        session.headers.update(headers)
-        session.verify = False
-        
-        # Verify=False to avoid some SSL fingerprinting issues occasionally
-        response = session.get(url, timeout=15)
-        
-        # Debug: Print redirected URL if happened
-        if response.history:
-            print(f"Redirected to: {response.url}")
-        response.raise_for_status()
-        
-        soup = BeautifulSoup(response.content, 'html.parser')
+        soup = BeautifulSoup(html_content, 'html.parser')
         
         # Heuristic extraction (similar to fetch_substack/google)
         # Try finding main article body
-        article = soup.find('article')
-        if not article:
-             article = soup.find('div', class_='available-content')
-        if not article:
-             article = soup.find('div', id='content')
+        # Robust Extraction Strategy: Check multiple candidates and pick the longest one
+        candidates = []
+        
+        # 1. Semantic Article
+        candidates.append(soup.find('article'))
+        
+        # 2. Known Platform Classes
+        candidates.append(soup.find('div', class_='foolcom-grid-content-sidebar')) # Motley Fool
+        candidates.append(soup.find('div', class_='article-body'))
+        candidates.append(soup.find('div', class_='available-content')) # Substack
+        
+        # 3. Generic IDs
+        candidates.append(soup.find('div', id='content-page')) # Motley Fool wrapper
+        candidates.append(soup.find('div', id='content'))
+        
+        best_element = None
+        max_len = 0
+        
+        for cand in candidates:
+            if not cand: continue
+            # Basic cleanup to estimate length
+            text_len = len(cand.get_text(strip=True))
+            if text_len > max_len:
+                max_len = text_len
+                best_element = cand
+                
+        article = best_element
              
         if article:
             text = article.get_text(separator='\n')
@@ -65,18 +75,24 @@ def get_content(url):
         return cleaned_text
         
     except Exception as e:
-        print(f"Error fetching/parsing: {e}")
+        print(f"Error parsing: {e}")
         return None
 
 def summarize_url():
-    # URL to test (Direct Substack link to avoid redirect 429s)
-    # url = "https://semianalysis.com/2025/09/10/another-giant-leap-the-rubin-cpx-specialized-accelerator-rack/"
-    url = "https://newsletter.semianalysis.com/p/another-giant-leap-the-rubin-cpx-specialized-accelerator-rack"
+    # Check for CLI argument
+    if len(sys.argv) > 1:
+        url = sys.argv[1]
+    else:
+        # Default URL (fallback)
+        url = "https://newsletter.semianalysis.com/p/another-giant-leap-the-rubin-cpx-specialized-accelerator-rack"
     
     content = get_content(url)
     if not content:
+        print("Failed to fetch content.")
         return
 
+    print(f"Content: n={len(content)}, content={content}")
+    
     print("Initializing LLM...")
     llm = LLMClient()
     
@@ -87,7 +103,7 @@ def summarize_url():
         summary = llm.generate_summary(content, model="gemma3:27b-it-qat")
         
         print("\n" + "="*50)
-        print("SUMMARY")
+        print(f"SUMMARY (n={len(summary)})")
         print("="*50)
         print(summary)
         print("="*50 + "\n")
