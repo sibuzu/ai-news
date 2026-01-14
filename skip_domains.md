@@ -54,10 +54,8 @@
 
 # Financial Portals & Investment Analysis
 ## 提供即時股票報價、分析師目標價評等、台股盤後分析及投資工具。
-- ctee.com.tw (工商時報：台灣第一手產經與台積電供應鏈消息 - Free)
 - sinotrade.com.tw (永豐金：提供美股/台股深度產業分析報告 - Free)
 - cmoney.tw (台灣投資社群：專注於籌碼動態與論壇討論 - Free)
-- investing.com (全球金融行情與分析師最新評等 - Free)
 - tipranks.com (分析師績效與目標價追蹤 - Free)
 - stocktwits.com (美股散戶情緒與即時論壇 - Free)
 - investopedia.com (金融概念百科與基礎投資環境分析 - Free)
@@ -70,7 +68,6 @@
 - forbes.com (富比士：關注 CES 趨勢與商業應用 - Free, AntiBot)
 - businessinsider.com (商業內幕：著名投資人觀點與市場空頭分析 - Free)
 - msn.com (微軟新聞聚合：收集全球各類財經與科技影音情報 - Free)
-- chinatimes.com (中時新聞網：政治經濟與兩岸半導體競爭評論 - Free)
 - chosun.com (朝鮮日報：韓國視角觀察三星與 TSMC 競爭 - Free)
 - mirrormedia.mg (鏡週刊：報導科技業獲利與投資動態 - Free)
 - pbs.org (公共電視：社會對 AI 創新與勞動影響的討論 - Free)
