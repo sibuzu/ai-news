@@ -75,12 +75,52 @@ def load_skip_domains(filepath="skip_domains.md"):
         print(f"Error loading skip domains: {e}")
         return []
 
+def load_pw_domains(filepath="pw_domains.md"):
+    """Load domains that require Playwright from a markdown file."""
+    if not os.path.exists(filepath):
+        return []
+    try:
+        domains = []
+        with open(filepath, "r", encoding="utf-8") as f:
+            for line in f:
+                line = line.strip()
+                if line.startswith("- "):
+                    # Extract domain: "- domain"
+                    domain = line[2:].strip().split(' ')[0]
+                    if domain:
+                        domains.append(domain)
+        return domains
+    except Exception as e:
+        print(f"Error loading pw domains: {e}")
+        return []
+
 def fetch_html(url, timeout=15):
     """
     Fetch HTML content from a URL with robust headers and error handling.
-    Returns response content (bytes) or None if failed.
-    Handles 403 logging automatically.
+    Implements proactive routing for domains requiring Playwright.
     """
+    # 0. Proactive Routing check
+    pw_domains = load_pw_domains()
+    if any(domain in url for domain in pw_domains):
+        print(f"    [Routing] URL matches pw_domains. Using Playwright...")
+        try:
+            try:
+                from .fetch_playwright import fetch_html_playwright
+            except ImportError:
+                from fetch_playwright import fetch_html_playwright
+                
+            content = fetch_html_playwright(url)
+            if content:
+                print("    [Playwright] Fetch successful.")
+                return content.encode('utf-8')
+            else:
+                 log_error_url(url, "Playwright Fetch Failed")
+                 return None
+        except Exception as pw_e:
+             print(f"    [Playwright] Execution Error: {pw_e}")
+             log_error_url(url, "Playwright Error")
+             return None
+
     headers = {
         'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36',
         'Accept': 'text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8',

@@ -63,12 +63,11 @@
 - investopedia.com (金融概念百科與基礎投資環境分析 - Free)
 - thestreet.com (美股評論與 NVIDIA 聯動個股分析 - Free)
 - money.udn.com (經濟日報 - Free)
-- fool.com (Motley Fool 投資建議 - Free)
 - forex.com (外匯交易分析 - Free)
 
 # General News & Global Business Portals
 ## 綜合性媒體與新聞聚合平台，適合快速掌握大眾對 AI 與半導體議題的觀點。
-- forbes.com (富比士：關注 CES 趨勢與商業應用 - Free)
+- forbes.com (富比士：關注 CES 趨勢與商業應用 - Free, AntiBot)
 - businessinsider.com (商業內幕：著名投資人觀點與市場空頭分析 - Free)
 - msn.com (微軟新聞聚合：收集全球各類財經與科技影音情報 - Free)
 - chinatimes.com (中時新聞網：政治經濟與兩岸半導體競爭評論 - Free)

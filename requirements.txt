@@ -11,3 +11,4 @@ python-dotenv
 yfinance
 googlenewsdecoder
 feedparser
+playwright

@@ -26,13 +26,33 @@ def fetch_content(url):
     try:
         soup = BeautifulSoup(html_content, 'html.parser')
         
-        # Heuristic for main content
-        # Try common article body classes
-        article_body = soup.find('article')
-        if not article_body:
-             article_body = soup.find('div', class_='article-body')
-        if not article_body:
-             article_body = soup.find('div', id='content')
+        # Robust Extraction Strategy: Check multiple candidates and pick the longest one
+        candidates = []
+        
+        # 1. Semantic Article
+        candidates.append(soup.find('article'))
+        
+        # 2. Known Platform Classes
+        candidates.append(soup.find('div', class_='foolcom-grid-content-sidebar')) # Motley Fool
+        candidates.append(soup.find('div', class_='article-body'))
+        candidates.append(soup.find('div', class_='available-content')) # Substack
+        
+        # 3. Generic IDs
+        candidates.append(soup.find('div', id='content-page')) # Motley Fool wrapper
+        candidates.append(soup.find('div', id='content'))
+        
+        best_element = None
+        max_len = 0
+        
+        for cand in candidates:
+            if not cand: continue
+            # Basic cleanup to estimate length
+            text_len = len(cand.get_text(strip=True))
+            if text_len > max_len:
+                max_len = text_len
+                best_element = cand
+                
+        article_body = best_element
         
         if article_body:
             paragraphs = article_body.find_all('p')
@@ -48,7 +68,7 @@ def fetch_content(url):
                  raw_text = soup.get_text(separator='\n')
                  lines = [line.strip() for line in raw_text.split('\n') if len(line.strip()) > 50]
                  text = "\n".join(lines)
-            
+        
         return text
     except Exception as e:
         print(f"Error parsing content from {url}: {e}")
