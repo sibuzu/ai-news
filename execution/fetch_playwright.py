@@ -1,16 +1,14 @@
 
 import time
 import random
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import sync_playwright, TimeoutError as PlaywrightTimeoutError
 
 def fetch_html_playwright(url, wait_time=5):
     """
     Fetch HTML content using Playwright to bypass anti-bot protections.
-    
     Args:
         url (str): The URL to fetch.
         wait_time (int): Time to wait for dynamic content to load.
-        
     Returns:
         str: The HTML content of the page, or None if failed.
     """
@@ -18,8 +16,7 @@ def fetch_html_playwright(url, wait_time=5):
     
     try:
         with sync_playwright() as p:
-            # 1. Launch Browser (Headless = True for production, but sometimes False is needed for extreme stealth)
-            # Using chromium usually works well.
+            # 1. Launch Browser
             browser = p.chromium.launch(
                 headless=True,
                 args=[
@@ -30,8 +27,7 @@ def fetch_html_playwright(url, wait_time=5):
                 ]
             )
             
-            # 2. Create Context with Stealthy Headers/Viewport
-            # Randomize viewport slightly if possible, but standard is fine.
+            # 2. Create Context
             context = browser.new_context(
                 user_agent='Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36',
                 viewport={'width': 1920, 'height': 1080},
@@ -39,7 +35,7 @@ def fetch_html_playwright(url, wait_time=5):
                 timezone_id='America/New_York'
             )
             
-            # 3. Add Init Script to hide webdriver property (Basic Evasion)
+            # 3. Add Init Script
             context.add_init_script("""
                 Object.defineProperty(navigator, 'webdriver', {
                     get: () => undefined
@@ -50,7 +46,11 @@ def fetch_html_playwright(url, wait_time=5):
             
             # 4. Navigate
             print(f"    [Playwright] Navigating...")
-            response = page.goto(url, timeout=60000, wait_until='domcontentloaded')
+            response = None
+            try:
+                response = page.goto(url, timeout=60000, wait_until='domcontentloaded')
+            except PlaywrightTimeoutError:
+                print(f"    [Playwright] Warning: Navigation timeout. Attempting to read available content...")
             
             # 5. Wait for content
             # Random sleep to behave like a human reading/loading
