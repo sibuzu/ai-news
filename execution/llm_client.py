@@ -68,7 +68,7 @@ class LLMClient:
                 # Prompt tuning for JSON
                 prompt = f"""請閱讀以下內容，並回傳一個 JSON 物件，格式如下。 **YOU MUST STRICTLY FOLLOW THE FORMAT**：
 {{
-    "summary": "{length_desc}的繁體中文摘要，重點在於投資、科技、AI 或加密貨幣等相關資訊",
+    "summary": "{length_desc}的繁體中文摘要",
     "keywords": ["關鍵字1", "關鍵字2", ...]
 }}
 

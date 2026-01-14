@@ -1,0 +1,236 @@
+=== Domain: marquette.edu ==
+------------------------------------
+url=https://today.marquette.edu/2026/01/teaching-with-ai-a-collaborative-workshop-for-educators-jan-29/
+
+Fetching URL: https://today.marquette.edu/2026/01/teaching-with-ai-a-collaborative-workshop-for-educators-jan-29/
+Force Playwright Mode: ON
+    [Playwright] Starting fetch for: https://today.marquette.edu/2026/01/teaching-with-ai-a-collaborative-workshop-for-educators-jan-29/
+    [Playwright] Navigating...
+    [Playwright] Waiting 5.18s...
+    [Playwright] Finished. Status: 200, Length: 114082
+Extracted content length: 1212 chars
+Content: n=1212, content=Teaching with AI: A Collaborative Workshop for Educators, Jan. 29
+Join colleagues from Marquette, UW–Milwaukee, Milwaukee School of Engineering, Waukesha County Technical College and the Medical College of Wisconsin on Thursday, Jan. 29, from 1 p.m. to 4 p.m. in the Alumni Memorial Union for a workshop on how faculty across disciplines use artificial intelligence to enrich teaching and learning.
+This interactive event, organized with support from the
+Northwestern Mutual Data Science Institute
+, will feature sessions on topics such as:
+Instructional Technology: Practical tools and integrations for the classroom
+Ethical Course Design and Assessments with AI: Fostering integrity and responsible AI use
+Creative “Nifty” Assignments: Innovative ways to engage students
+Getting Started: Low-barrier ways to experiment with AI in your teaching
+Administrative and Leadership Perspectives: Policy, strategy, and support frameworks
+Whether you want to get started with AI or are already experimenting, you’ll leave with tangible ideas you can apply this semester and a broader network of educators facing the same opportunities and challenges.
+View the session moderators on the
+Did you find this article helpful?
+Initializing LLM...
+Generating summary...
+
+==================================================
+SUMMARY (n=566)
+==================================================
+**瑪凱特大學AI教學工作坊：助力教育者擁抱人工智慧新趨勢**
+
+瑪凱特大學將於1月29日舉辦一場跨領域的「AI教學工作坊」，邀請來自瑪凱特大學、威斯康辛大學密爾瓦基分校、密爾瓦基工程學院、沃克莎郡技術學院及威斯康辛醫學院的教育者共同參與，探討如何在教學和學習中有效運用人工智慧(AI)。
+
+本次工作坊由北互數據科學研究所(Northwestern Mutual Data Science Institute)支持，旨在協助各領域教師了解並掌握AI在教育領域的應用。工作坊內容涵蓋多個面向，包括：
+
+*   **教學科技：** 實用工具及AI在課堂上的整合應用。
+*   **AI倫理課程設計：** 培養學生學術誠信與負責任地使用AI。
+*   **創意作業設計：** 探索運用AI激發學生參與度的創新方法。
+*   **AI入門：** 提供低門檻的AI教學實驗方式。
+*   **行政與領導觀點：** 探討AI教學政策、策略與支援框架。
+
+本次工作坊不論是AI新手或已開始嘗試AI教學的教師，都能獲得實用建議，並建立交流網絡。參與者將學習到可於本學期應用且具體的教學方法，共同面對AI帶來的機遇與挑戰。
+
+總體而言，本次工作坊重點在於**提升教育者在科技應用（尤其是AI）方面的能力，並探討在教育環境中推廣負責任的AI使用**。
+
+==================================================
+
+
+
+------------------------------------
+
+=== Domain: mirrormedia.mg ==
+------------------------------------
+url=https://www.mirrormedia.mg/story/20260108money004
+
+Fetching URL: https://www.mirrormedia.mg/story/20260108money004
+Force Playwright Mode: ON
+    [Playwright] Starting fetch for: https://www.mirrormedia.mg/story/20260108money004
+    [Playwright] Navigating...
+    [Playwright] Waiting 7.97s...
+    [Playwright] Finished. Status: 200, Length: 541031
+Extracted content length: 1214 chars
+Content: n=1214, content=台積電攻略3／台積電井噴還能抱？ 陳重銘：只要這2件事不變1股都不賣
+不敗教主陳重銘認為台積電高檔盤整難免，靜待高點回落100元，才是迷人買點。
+護國神山台積電一舉攻上1,705元新天價，便進入高檔盤整，投資人既期待又怕受傷害，面對「大象跑百米」的狂熱行情，現在該追嗎？不敗教主陳重銘保持淡定，「股價創高後，在1,700元盤整也是難免，要逢回再接，等回落100元才是台積電迷人買點。」他也透露自己的台積電續抱，「好公司的成長性要看老闆砸錢速度，只要獲利持續成長、資本支出持續擴大，我就不會賣。」
+當利多滿天飛，股民手癢追高後，往往陷入高檔震盪而被震到睡不著覺，陳重銘強調，要用估值來做理智判斷，「當股價高於你能接受的估值區間，就不追；回到估值甜蜜點，再分批買。」他說。
+陳重銘觀察，大型股狂飆，已變成股市的特色，但投資人仍要避免盲目追高而受傷，「台積電這種市值40兆等級的大象，都能夠快速奔跑，本來讓我覺得意外，但回頭看看輝達、特斯拉等超級大公司，過去幾年也是漲幅驚人！可見只要公司前景看好，市場上資金會集中在這些大型公司，一路推升往上。」
+而大象跑百米，陳重銘提醒，先不急著追，「台積電不是飆股體質，股價陡直上漲後，會用一段箱型整理來消化漲幅。」他教戰估出合理價，即可靜待買點到來。
+以市場上對2026年台積電的EPS（每股純益）預估80元，20倍本益比計算，合理股價為1,600元，「當台積電從高點1,705元下跌100元時，我認為就是迷人的買點，此時進場較安穩，勝率高。」
+陳重銘把台積電視為傳家股，一股都不賣，他緊盯2個訊號，「資本支出增加」及「獲利成長」，他說，只要這2項都達標，手中持股就不必賣出。
+「台積電還可以再抱幾年？我的答案是永久。」陳重銘說，台灣的護國神山台積電，已經變成全球的護國神山，AI科技發展需要IC，而台積電製程技術全球第一，「世界各國既然打不贏他，乾脆加入他，請台積電來幫他們生產晶片。」台積電目前5奈米、3 奈米製程技術在全球幾乎無人能敵，這不僅帶動營收更高，毛利也隨之攀升，「外資高盛甚至預估台積電未來毛利率達60％，我認為這將成為常態。」
+，紛紛上修獲利預期，陳重銘觀察，2025年市場估2026年的EPS為72元，今年已上修80～90元，2027年預估EPS更是破百，「只要獲利結構沒有改變，台積電的股價就有持續向上的底氣。」
+，「要看一家企業的成長性，我最愛看它的資本支出，台積電砸錢擴廠2026～2028年達1,500億美金，比往年都多，相較過去每年約300～400億美金，可見老闆對未來看好。」陳重銘說，只要資本支出沒有下修，表示擴產腳步沒有放慢，台積電就能持股續抱。
+台積電攻略1／神山衝破1700元還能追？　陳威良：空手者靜待這價位再進場
+台積電攻略2／不是「不能買」是「不能亂買」　杜金龍公開兩段式操作策略
+「已經消不掉了…」越是放棄已久的深斑點，效果越顯著！屈臣氏爆...
+Initializing LLM...
+Generating summary...
+
+==================================================
+SUMMARY (n=499)
+==================================================
+## 台積電投資策略：陳重銘觀點摘要
+
+「不敗教主」陳重銘對台積電的投資態度相當肯定，認為其為「傳家股」，只要兩大訊號持續閃耀，將永久持有。
+
+陳重銘指出，台積電股價創高後進入盤整是必然，投資人應避免盲目追高，等待股價回落至100元的甜蜜點再分批買入。判斷買點的關鍵在於估值，當股價高於可接受範圍時應保持理智，回到合理區間才動手。
+
+他強調，大型股狂飆已成股市特色，但台積電本身並非飆股體質，因此股價快速上漲後通常會透過箱型整理消化漲幅。以2026年EPS預估80元，20倍本益比計算，1600元為合理的買入價位。
+
+陳重銘緊盯台積電的「資本支出增加」及「獲利成長」兩大訊號。目前台積電積極擴廠，2026-2028年資本支出高達1500億美元，大幅超越往年，顯示管理階層對未來發展充滿信心。同時，受益於AI科技發展帶動IC需求，台積電在5奈米、3奈米製程技術上具有領先優勢，毛利率有望持續攀升，甚至上看60%。
+
+總結，陳重銘認為台積電的成長性來自於持續的資本投資及獲利提升，只要這兩點維持，股價將有持續向上的底氣。投資人應以估值為基礎，靜待回落的買入機會，長期持有。
+</end_of_turn>
+==================================================
+
+
+
+------------------------------------
+
+=== Domain: mozilla.org ==
+------------------------------------
+url=https://blog.mozilla.org/en/mozilla/mozilla-open-source-ai-strategy/
+
+Fetching URL: https://blog.mozilla.org/en/mozilla/mozilla-open-source-ai-strategy/
+Force Playwright Mode: ON
+    [Playwright] Starting fetch for: https://blog.mozilla.org/en/mozilla/mozilla-open-source-ai-strategy/
+    [Playwright] Navigating...
+    [Playwright] Waiting 7.53s...
+    [Playwright] Finished. Status: 200, Length: 81371
+Extracted content length: 14261 chars
+Content: n=14261, content=Owners, not renters: Mozilla’s open source AI strategy
+The future of intelligence is being set right now, and the path we’re on leads somewhere I don’t want to go. We’re drifting toward a world where intelligence is something you rent — where your ability to reason, create, and decide flows through systems you don’t control, can’t inspect, and didn’t shape. In that world, the landlord can change the terms anytime, and you have no recourse but to accept what you’re given.
+I think we can do better. Making that happen is now central to what Mozilla is doing.
+Twenty-five years ago, Microsoft Internet Explorer controlled 95% of the browser market, which meant Microsoft controlled how most people experienced the internet and who could build what on what terms. Mozilla was born to change this, and Firefox succeeded beyond what most people thought possible — dropping Internet Explorer’s market share to 55% in just a few years and ushering in the Web 2.0 era. The result was a fundamentally different internet. It was faster and richer for everyday users, and for developers it was a launchpad for open standards and open source that decentralized control over the core technologies of the web.
+There’s a reason the browser is called a “user agent.” It was designed to be on your side — blocking ads, protecting your privacy, giving you choices that the sites you visited never would have offered on their own. That was the first fight, and we held the line for the open web even as social networks and mobile platforms became walled gardens.
+Now AI is becoming the new intermediary. It’s what I’ve started calling “Layer 8” — the agentic layer that mediates between you and everything else on the internet. These systems will negotiate on our behalf, filter our information, shape our recommendations, and increasingly determine how we interact with the entire digital world.
+The question we have to ask is straightforward: Whose side will your new user agent be on?
+Why closed systems are winning (for now)
+We need to be honest about the current state of play: Closed AI systems are winning today because they are genuinely easier to use. If you’re a developer with an idea you want to test, you can have a working prototype in minutes using a single API call to one of the major providers. GPUs, models, hosting, guardrails, monitoring, billing — it all comes bundled together in a package that just works. I understand the appeal firsthand, because I’ve made the same choice myself on late-night side projects when I just wanted the fastest path from an idea in my head to something I could actually play with.
+The open-source AI ecosystem is a different story. It’s powerful and advancing rapidly, but it’s also deeply fragmented — models live in one repository, tooling in another, and the pieces you need for evaluation, orchestration, guardrails, memory, and data pipelines are scattered across dozens of independent projects with different assumptions and interfaces. Each component is improving at remarkable speed, but they rarely integrate smoothly out of the box, and assembling a production-ready stack requires expertise and time that most teams simply don’t have to spare. This is the core challenge we face, and it’s important to name it clearly: What we’re dealing with isn’t a values problem where developers are choosing convenience over principle. It’s a developer experience problem. And developer experience problems can be solved.
+We’ve watched this dynamic play out before and the history is instructive. In the early days of the personal computer, open systems were rough, inconsistent, and difficult to use, while closed platforms offered polish and simplicity that made them look inevitable. Openness won anyway — not because users cared about principles, but because open systems unlocked experimentation and scale that closed alternatives couldn’t match. The same pattern repeated on the web, where closed portals like AOL and CompuServe dominated the early landscape before open standards outpaced them through sheer flexibility and the compounding benefits of broad participation.
+AI has the potential to follow the same path — but only if someone builds it.  And several shifts are already reshaping the landscape:
+Small models have gotten remarkably good
+. 1 to 8 billion parameters, tuned for specific tasks — and they run on hardware that organizations already own;
+. As enterprises feel the constraints of closed dependencies, self-hosting is starting to look like sound business rather than ideological commitment (companies like Pinterest have attributed millions of dollars in savings to migrating to open-source AI infrastructure);
+Governments want control over their supply chain
+. Governments are becoming increasingly unwilling to depend on foreign platforms for capabilities they consider strategically important, driving demand for sovereign systems; and,
+Consumer expectations keep rising
+. People want AI that responds instantly, understands their context, and works across their tools without locking them into a single platform.
+The capability gap that once justified the dominance of closed systems is closing fast. What remains is a gap in usability and integration. The lesson I take from history is that openness doesn’t win by being more principled than the alternatives. Openness wins when it becomes the better deal — cheaper, more capable, and just as easy to use
+If openness is going to win, it won’t happen everywhere at once. It will happen at specific tipping points  — places where the defaults haven’t yet hardened, where a well-timed push can change what becomes normal. We see four.
+The first is developer experience.
+Developers are the ones who actually build the future  — every default they set, every stack they choose, every dependency they adopt shapes what becomes normal for everyone else. Right now, the fastest path runs through closed APIs, and that’s where most of the building is happening. But developers don’t want to be locked in any more than users do. Give them open tools that work as well as the closed ones, and they’ll build the open ecosystem themselves.
+For a decade, the assumption has been that data is free to scrape  — that the web is a commons to be harvested without asking. That norm is breaking, and not a moment too soon. The people and communities who create valuable data deserve a say in how it’s used and a share in the value it creates. We’re moving toward a world of licensed, provenance-based, permissioned data. The infrastructure for that transition is still being built, which means there’s still a chance to build it right.
+The dominant architecture today favors only the biggest labs, because only they can afford to train massive dense transformers. But the edges are accelerating: small models, mixtures of experts, domain-specific models, multilingual models. As these approaches mature, the ability to create and customize intelligence spreads to communities, companies, and countries that were previously locked out.
+This remains the choke point. Access to specialized hardware still determines who can train and deploy at scale. More doors need to open  — through distributed compute, federated approaches, sovereign clouds, idle GPUs finding productive use.
+What an open stack could look like
+Today’s dominant AI platforms are building vertically integrated stacks: closed applications on top of closed models trained on closed data, running on closed compute. Each layer reinforces the next  — data improves models, models improve applications, applications generate more data that only the platform can use. It’s a powerful flywheel. If it continues unchallenged, we arrive at an AI era equivalent to AOL, except far more centralized. You don’t build on the platform; you build inside it.
+There’s another path. The sum of Linux, Apache, MySQL, and PHP won because that combination became easier to use than the proprietary alternatives, and because they let developers build things that no commercial platform would have prioritized. The web we have today exists because that stack existed.
+We think AI can follow the same pattern. Not one stack controlled by any single party, but many stacks shaped by the communities, countries, and companies that use them:
+Open developer interfaces at the top
+. SDKs, guardrails, workflows, and orchestration that don’t lock you into a single vendor;
+. Provenance, consent, and portability built in by default, so you know where your training data came from and who has rights to it;
+An open model ecosystem below that
+. Smaller, specialized, interchangeable models that you can inspect, tune to your values, and run where you need them; and
+Open compute infrastructure at the foundation
+. Distributed and federated hardware across cloud and edge, not routed through a handful of hyperscn/lallers.
+Pieces of this stack already exist — good ones, built by talented people. The task now is to fill in the gaps, connect what’s there, and make the whole thing as easy to use as the closed alternatives. That’s the work.
+If you’ve followed Mozilla, you know
+. For almost 20 years, it’s guided what we build and how  — not as an abstract ideal, but as a tool for making principled decisions every single day. Three of its principles are especially urgent in the age of AI:
+. In a world of AI agents, it’s more important than ever that technology lets people shape their own experiences — and protects privacy where it matters most;
+Decentralization and open source
+. An open, accessible internet depends on innovation and broad participation in how technology gets created and used. The success of open-source AI, built around transparent community practices, is critical to making this possible; and
+Balancing commercial and public benefit
+. The direction of AI is being set by commercial players. We need strong public-benefit players to create balance in the overall ecosystem.
+Open-source AI is how these principles become real. It’s what makes plurality possible  — many intelligences shaped by many communities, not one model to rule them all. It’s what makes sovereignty possible  — owning your infrastructure rather than renting it. And it’s what keeps the door open for public-benefit alternatives to exist alongside commercial ones.
+The window to shape these defaults is still open, but it won’t stay open forever. Here’s where we’re putting our effort  — not because we have all the answers, but because we think these are the places where openness can still reset the defaults before they harden.
+Make open AI easier than closed.
+a modular framework that integrates the scattered components of the open AI stack — model routing, evaluation, guardrails, memory, orchestration  — into something coherent that developers can actually adopt without becoming infrastructure specialists. The goal is concrete: Getting started with open AI should feel as simple as making a single API call.
+is building a marketplace for data that is properly licensed, clearly sourced, and aligned with the values of the communities it comes from. It gives developers access to high-quality training data while ensuring that the people and institutions who contribute that data have real agency and share in the economic value it creates.
+Strategy that isn’t grounded in practical experience is just speculation, so we’re deepening our engagement with governments and enterprises adopting sovereign, auditable AI systems. These engagements are the feedback loops that tell us where the stack breaks and where openness needs reinforcement.
+We’re not just building; we’re backing others who are building too. Mozilla Ventures is investing in open-source AI companies that align with these principles. Mozilla Foundation is funding researchers and projects through targeted grants. We can’t do everything ourselves, and we shouldn’t try. The goal is to put resources behind the people and teams already doing the work.
+The open-source AI ecosystem is vast, and it’s hard to know what’s working, what’s hype, and where the real momentum is building. We want to be useful here. We’re launching a newsletter to track what’s actually happening in open AI. We’re running meetups and hackathons to bring builders together. We’re fielding developer surveys to understand what people actually need. And at
+this year, we’re adding a dedicated developer track focused on open-source AI. If you’re doing important work in this space, we want to help it find the people who need to see it.
+Mozilla is one piece of a much larger movement, and we have no interest in trying to own or control it — we just want to help it succeed. There’s a growing community of people who believe the open internet is still worth defending and who are working to ensure that AI develops along a different path than the one the largest platforms have laid out. Not everyone in that community uses the same language or builds exactly the same things, but something like a shared purpose is emerging. Mozilla sees itself as part of that effort.
+We kept the web open not by asking anyone’s permission, but by building something that worked better than the alternatives. We’re ready to do that again.
+If you’re a developer building toward an open source AI future, we want to work with you. If you’re a researcher, investor, policymaker, or founder aligned with these goals, let’s talk. If you’re at a company that wants to build with us rather than against us, the door is open. Open alternatives have to exist — that keeps everyone honest.
+The future of intelligence is being set now. The question is whether you’ll own it, or rent it.
+We’re launching a newsletter to track what’s happening in open-source AI — what’s working, what’s hype, and where the real momentum is building.
+Sign up here to follow along as we build.
+about our emerging strategy, and how we’re rewiring Mozilla for the era of AI.
+Anonym expands privacy-centric measurement on Pinterest for data-driven advertisers
+Mozilla welcomes Amy Keating as Chief Business Officer
+How founders are meeting the moment: Lessons from Mozilla Ventures’ 2025 portfolio convening
+Mozilla welcomes Amy Keating as Chief Business Officer
+Welcoming John Solomon as Mozilla’s new Chief Marketing Officer
+Initializing LLM...
+Generating summary...
+Text too long (14261 chars), applying Map-Reduce...
+  Processing chunk 1/2...
+  Processing chunk 2/2...
+  Reducing combined summaries...
+
+==================================================
+SUMMARY (n=811)
+==================================================
+## Mozilla 開放原始碼 AI 策略摘要
+
+Mozilla 正積極推動開放原始碼 AI 生態系統的發展，旨在避免 AI 智慧被少數大型企業壟斷與控制，並打造一個更透明、去中心化的 AI 未來。 目前 AI 開發趨勢偏向封閉系統（如大型 API 供應商），雖然易於使用，卻存在控制權和透明度問題。Mozilla 認為現有開放原始碼 AI 雖然功能強大，但缺乏整合，開發者搭建生產級應用程式的難度較高，與封閉系統相比仍有差距。
+
+為此，Mozilla 策略模仿 PC 和早期網路的成功模式，著重於打造「第八層」（AI 成為新的中介層），確保其服務對象是使用者而非企業。其解決方案核心在於**提升開發者體驗**，使開放 AI 易用程度與封閉系統相媲美，吸引更多開發者加入。具體措施包括建立完整的**開放 AI 堆疊**：包含開放的開發者介面（SDK、安全機制、無供應商鎖定的工作流程）、**開放模型生態系統**（小型、專業化、可檢視和調整的模型）以及**開放運算基礎設施**（分散式聯邦硬體）。
+
+Mozilla 觀察到小型模型（1-80 億參數）性能不斷提升，企業自託管 AI 的經濟效益顯現，各國政府對策略性 AI 能力的需求增加，以及消費者對平台獨立、具上下文感知 AI 的期望，這些趨勢都支持了開放 AI 的發展。
+
+目前 Mozilla 正在積極投資與資助開放原始碼 AI 公司與相關研究（透過 Mozilla Ventures 與基金會），並規劃**資料市場**，提供經過授權、來源可追溯且符合價值觀的訓練資料。公司並積極與政府和企業合作，填補開放 AI 堆疊的空缺，並透過舉辦黑客松、建立社群、調查開發者需求等方式，促進開發者社群的成長。 Mozilla 秉持使用者控制與隱私、去中心化與開放原始碼、以及商業利益與公共利益平衡的原則，期望能打造更具競爭力與公平的 AI 環境。
+</end_of_turn>
+==================================================
+
+
+
+------------------------------------
+
+=== Domain: northwestern.edu ==
+------------------------------------
+url=https://news.northwestern.edu/stories/2026/01/chatgpt-healths-pros-and-cons-from-an-ai-in-medicine-expert?fj=1
+
+Fetching URL: https://news.northwestern.edu/stories/2026/01/chatgpt-healths-pros-and-cons-from-an-ai-in-medicine-expert?fj=1
+Force Playwright Mode: ON
+    [Playwright] Starting fetch for: https://news.northwestern.edu/stories/2026/01/chatgpt-healths-pros-and-cons-from-an-ai-in-medicine-expert?fj=1
+    [Playwright] Navigating...
+    [Playwright] Waiting 7.98s...
+    [Playwright] Finished. Status: 200, Length: 127031
+Extracted content length: 0 chars
+Failed to fetch content.
+
+
+------------------------------------
+
+=== Domain: pbs.org ==
+------------------------------------
+url=https://www.pbs.org/newshour/arts/entertainment-industry-ramps-up-discussions-about-ai-creators-and-innovative-tech-at-ces
+
+Fetching URL: https://www.pbs.org/newshour/arts/entertainment-industry-ramps-up-discussions-about-ai-creators-and-innovative-tech-at-ces
+Force Playwright Mode: ON
+    [Playwright] Starting fetch for: https://www.pbs.org/newshour/arts/entertainment-industry-ramps-up-discussions-about-ai-creators-and-innovative-tech-at-ces
+    [Playwright] Navigating...
+    [Playwright] Waiting 6.10s...
+    [Playwright] Finished. Status: 200, Length: 425127
+Extracted content length: 0 chars
+Failed to fetch content.
+
+
+------------------------------------
+
