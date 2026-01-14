@@ -46,13 +46,23 @@ def load_config(filepath="aiDB_config.json"):
         print(f"Config file not found: {filepath}. Using defaults/empty.")
         return {}
 
-def load_skip_domains(filepath="skip_domains.txt"):
-    """Load skip domains from a text file."""
+def load_skip_domains(filepath="skip_domains.md"):
+    """Load skip domains from a markdown file (parsing bullet points)."""
     if not os.path.exists(filepath):
         return []
     try:
+        domains = []
         with open(filepath, "r", encoding="utf-8") as f:
-            return [line.strip() for line in f if line.strip()]
+            for line in f:
+                line = line.strip()
+                if line.startswith("- "):
+                    # Extract domain: "- domain (comment)" -> "domain"
+                    content = line[2:].strip()
+                    # Split by space to get just the domain part before any comments/parentheses
+                    domain = content.split(' ')[0] 
+                    if domain:
+                        domains.append(domain)
+        return domains
     except Exception as e:
         print(f"Error loading skip domains: {e}")
         return []

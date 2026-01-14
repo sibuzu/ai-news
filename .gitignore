@@ -18,7 +18,6 @@ token.json
 .DS_Store
 Thumbs.db
 .venv/
-url_error.txt
 debug_content.html
 url_error.txt
-debug_content.html
+url_error_fmt.txt
