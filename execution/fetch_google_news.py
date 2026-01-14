@@ -1,53 +1,28 @@
-import os
 import json
-import hashlib
-import requests
 import feedparser
 import googlenewsdecoder
-import psycopg2
-from datetime import datetime
 from urllib.parse import quote
-from bs4 import BeautifulSoup
-from dotenv import load_dotenv
-from llm_client import LLMClient
+from datetime import datetime
 from email.utils import parsedate_to_datetime
-
-load_dotenv()
-
-# DB Config
-DB_NAME = os.getenv("DB_NAME", "aidb")
-DB_USER = os.getenv("DB_USER", "postgres")
-DB_PASSWORD = os.getenv("DB_PASSWORD", "password")
-DB_HOST = os.getenv("DB_HOST", "localhost")
-DB_PORT = os.getenv("DB_PORT", "5432")
-
-def get_db_connection():
-    return psycopg2.connect(
-        dbname=DB_NAME,
-        user=DB_USER,
-        password=DB_PASSWORD,
-        host=DB_HOST,
-        port=DB_PORT
-    )
-
-def get_url_hash(url):
-    """Calculate SHA256 hash of the URL."""
-    return hashlib.sha256(url.encode('utf-8')).hexdigest()
+from bs4 import BeautifulSoup
+from llm_client import LLMClient
+from fetch_common import (
+    get_db_connection,
+    get_url_hash,
+    log_error_url,
+    load_config,
+    load_skip_domains,
+    fetch_html
+)
 
 def fetch_content(url):
-    """Fetch article content using requests and BeautifulSoup."""
+    """Fetch article content using fetch_common and BeautifulSoup."""
+    html_content = fetch_html(url)
+    if not html_content:
+        return None
+        
     try:
-        headers = {
-            'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/91.0.4472.124 Safari/537.36'
-        }
-        response = requests.get(url, headers=headers, timeout=10)
-        try:
-            response.raise_for_status()
-        except requests.exceptions.HTTPError as e:
-            if response.status_code == 403:
-                log_error_url(url, "Forbidden (403)")
-            raise e
-        soup = BeautifulSoup(response.content, 'html.parser')
+        soup = BeautifulSoup(html_content, 'html.parser')
         
         # Heuristic for main content
         # Try common article body classes
@@ -67,15 +42,6 @@ def fetch_content(url):
             
             # Fallback 2: If p-tags yielded little content, try generic div/span extraction
             if len(text) < 100:
-                 # Find all text elements that are long enough to be likely content
-                 divs = soup.find_all(['div', 'span', 'font'])
-                 valid_lines = []
-                 for d in divs:
-                     # Get direct text only to avoid duplication? No, get_text() is recursive.
-                     # Heuristic: verify if this element has significant text distinct from others?
-                     # Simpler: Just get all text and filter by line length.
-                     pass 
-                 
                  # Alternative: soup.get_text() and filter lines
                  raw_text = soup.get_text(separator='\n')
                  lines = [line.strip() for line in raw_text.split('\n') if len(line.strip()) > 50]
@@ -83,16 +49,8 @@ def fetch_content(url):
             
         return text
     except Exception as e:
-        print(f"Error fetching content from {url}: {e}")
+        print(f"Error parsing content from {url}: {e}")
         return None
-
-def log_error_url(url, reason):
-    """Log forbidden or empty content URLs to a file."""
-    try:
-        with open("url_error.txt", "a", encoding="utf-8") as f:
-            f.write(f"{datetime.now().isoformat()} - {reason} - {url}\n")
-    except Exception as e:
-        print(f"Error logging failed URL: {e}")
 
 def fetch_google_news(keywords, skip_domains=None):
     conn = get_db_connection()
@@ -186,8 +144,6 @@ def fetch_google_news(keywords, skip_domains=None):
                     log_error_url(final_link, f"Content too short/empty (n={content_len})")
                     continue
                     
-                # 5. [Moved Date Logic Up] - Just keeping parsed value here
-
                 # 6. Generate Summary
                 print(f"      Final Link: {final_link}")
                 print(f"      Published At: {published_at}")
@@ -199,7 +155,7 @@ def fetch_google_news(keywords, skip_domains=None):
                     keywords_list = summary_data.get("keywords", [])
                     
                     print(f"      Summary: n={len(summary_text)} {summary_text}")
-                    print(f"      Keywords: {keywords_list}")
+                    # print(f"      Keywords: {keywords_list}")
                     
                 except Exception as e:
                     print(f"      Error summarizing: {e}")
@@ -229,20 +185,12 @@ def fetch_google_news(keywords, skip_domains=None):
     cursor.close()
     conn.close()
 
-def load_config():
-    try:
-        with open("aiDB_config.json", "r", encoding="utf-8") as f:
-            return json.load(f)
-    except FileNotFoundError:
-        print("Config file not found. Using defaults.")
-        return {}
-
 if __name__ == "__main__":
-    config = load_config()
-    KEYWORDS = config.get("google_keywords", [])
-    SKIP_DOMAINS = config.get("skip_domains", [])
-    
-    if not KEYWORDS:
-        print("No keywords found in config.")
+    CONFIG = load_config()
+    GOOGLE_KEYWORDS = CONFIG.get("google_keywords", [])
+    SKIP_DOMAINS = load_skip_domains()
+
+    if not GOOGLE_KEYWORDS:
+        print("No google_keywords found in config.")
     else:
-        fetch_google_news(KEYWORDS, SKIP_DOMAINS)
+        fetch_google_news(GOOGLE_KEYWORDS, SKIP_DOMAINS)

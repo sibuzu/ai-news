@@ -1,63 +1,26 @@
-import os
 import json
-import hashlib
-import requests
 import feedparser
-import psycopg2
 from datetime import datetime
 from email.utils import parsedate_to_datetime
 from bs4 import BeautifulSoup
-from dotenv import load_dotenv
 from llm_client import LLMClient
-
-load_dotenv()
-
-# DB Config
-DB_NAME = os.getenv("DB_NAME", "aidb")
-DB_USER = os.getenv("DB_USER", "postgres")
-DB_PASSWORD = os.getenv("DB_PASSWORD", "password")
-DB_HOST = os.getenv("DB_HOST", "localhost")
-DB_PORT = os.getenv("DB_PORT", "5432")
-
-def get_db_connection():
-    return psycopg2.connect(
-        dbname=DB_NAME,
-        user=DB_USER,
-        password=DB_PASSWORD,
-        host=DB_HOST,
-        port=DB_PORT
-    )
-
-def get_url_hash(url):
-    """Calculate SHA256 hash of the URL."""
-    return hashlib.sha256(url.encode('utf-8')).hexdigest()
-
-def log_error_url(url, reason):
-    """Log forbidden or empty content URLs to a file."""
-    try:
-        with open("url_error.txt", "a", encoding="utf-8") as f:
-            f.write(f"{datetime.now().isoformat()} - {reason} - {url}\n")
-    except Exception as e:
-        print(f"Error logging failed URL: {e}")
+from fetch_common import (
+    get_db_connection,
+    get_url_hash,
+    log_error_url,
+    load_config,
+    load_skip_domains,
+    fetch_html
+)
 
 def fetch_content_from_url(url):
-    """Fetch article content using requests and BeautifulSoup (Fallback)."""
-    try:
-        headers = {
-            'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/91.0.4472.124 Safari/537.36'
-        }
-        # Substack often loads content via JS, but basic scraping might work for static snapshots or if RSS is just short.
-        # However, Substack anti-bot is strong. Relying on RSS content is preferred.
-        response = requests.get(url, headers=headers, timeout=10)
+    """Fetch article content using fetch_common and BeautifulSoup (Fallback)."""
+    html_content = fetch_html(url, timeout=10) # 10s default in common is 15s but ok
+    if not html_content:
+        return None
         
-        try:
-            response.raise_for_status()
-        except requests.exceptions.HTTPError as e:
-            if response.status_code == 403:
-                log_error_url(url, "Forbidden (403)")
-            raise e
-            
-        soup = BeautifulSoup(response.content, 'html.parser')
+    try:
+        soup = BeautifulSoup(html_content, 'html.parser')
         
         # Substack content usually in div class="available-content" or "post-bate-content" (for paywalled)
         # or main article tag
@@ -76,7 +39,7 @@ def fetch_content_from_url(url):
         return "\n".join(lines)
         
     except Exception as e:
-        print(f"      Error scraping content from {url}: {e}")
+        print(f"      Error parsing content from {url}: {e}")
         return None
 
 def fetch_substack_feeds(targets, skip_domains=None):
@@ -124,6 +87,11 @@ def fetch_substack_feeds(targets, skip_domains=None):
                      delta = now_aware - published_at
                 else:
                      delta = datetime.now() - published_at
+
+                if delta.days > 14:
+                     print(f"    Skipping: Older than 14 days ({published_at})")
+                     continue
+
             except Exception as e:
                 print(f"    Date warning: {e}")
                 print(f"    Url: {link}") 
@@ -212,18 +180,10 @@ def fetch_substack_feeds(targets, skip_domains=None):
     cursor.close()
     conn.close()
 
-def load_config():
-    try:
-        with open("aiDB_config.json", "r", encoding="utf-8") as f:
-            return json.load(f)
-    except FileNotFoundError:
-        print("Config file not found.")
-        return {}
-
 if __name__ == "__main__":
     config = load_config()
     TARGETS = config.get("substack_targets", [])
-    SKIP_DOMAINS = config.get("skip_domains", [])
+    SKIP_DOMAINS = load_skip_domains()
     
     if not TARGETS:
         print("No substack_targets found in config.")

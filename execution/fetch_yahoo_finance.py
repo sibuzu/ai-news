@@ -1,50 +1,25 @@
-import os
 import yfinance as yf
 from datetime import datetime
-import psycopg2
 import json
-import hashlib
-import requests
 from bs4 import BeautifulSoup
-from dotenv import load_dotenv
 from llm_client import LLMClient
-
-load_dotenv()
-
-# DB Config
-DB_NAME = os.getenv("DB_NAME", "aidb")
-DB_USER = os.getenv("DB_USER", "postgres")
-DB_PASSWORD = os.getenv("DB_PASSWORD", "password")
-DB_HOST = os.getenv("DB_HOST", "localhost")
-DB_PORT = os.getenv("DB_PORT", "5432")
-
-def get_db_connection():
-    return psycopg2.connect(
-        dbname=DB_NAME,
-        user=DB_USER,
-        password=DB_PASSWORD,
-        host=DB_HOST,
-        port=DB_PORT
-    )
-
-def get_url_hash(url):
-    """Calculate SHA256 hash of the URL."""
-    return hashlib.sha256(url.encode('utf-8')).hexdigest()
+from fetch_common import (
+    get_db_connection,
+    get_url_hash,
+    log_error_url,
+    load_config,
+    load_skip_domains,
+    fetch_html
+)
 
 def fetch_content(url):
-    """Fetch article content using requests and BeautifulSoup."""
+    """Fetch article content using fetch_common and BeautifulSoup."""
+    html_content = fetch_html(url)
+    if not html_content:
+        return None
+        
     try:
-        headers = {
-            'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/91.0.4472.124 Safari/537.36'
-        }
-        response = requests.get(url, headers=headers, timeout=10)
-        try:
-            response.raise_for_status()
-        except requests.exceptions.HTTPError as e:
-            if response.status_code == 403:
-                log_error_url(url, "Forbidden (403)")
-            raise e
-        soup = BeautifulSoup(response.content, 'html.parser')
+        soup = BeautifulSoup(html_content, 'html.parser')
         
         # Try to find the main article content. This is a heuristic.
         # Yahoo Finance often puts content in specific classes.
@@ -63,16 +38,8 @@ def fetch_content(url):
             
         return text
     except Exception as e:
-        print(f"Error fetching content from {url}: {e}")
+        print(f"Error parsing content from {url}: {e}")
         return None
-
-def log_error_url(url, reason):
-    """Log forbidden or empty content URLs to a file."""
-    try:
-        with open("url_error.txt", "a", encoding="utf-8") as f:
-            f.write(f"{datetime.now().isoformat()} - {reason} - {url}\n")
-    except Exception as e:
-        print(f"Error logging failed URL: {e}")
 
 def fetch_yahoo_news(tickers, skip_domains=None):
     conn = get_db_connection()
@@ -211,20 +178,12 @@ def fetch_yahoo_news(tickers, skip_domains=None):
     cursor.close()
     conn.close()
 
-def load_config():
-    try:
-        with open("aiDB_config.json", "r", encoding="utf-8") as f:
-            return json.load(f)
-    except FileNotFoundError:
-        print("Config file not found. Using defaults.")
-        # Default fallback
-        return {"yahoo_targets": ["2330.TW", "NVDA", "TSM"]} 
-
 if __name__ == "__main__":
-    config = load_config()
-    TARGETS = config.get("yahoo_targets", [])
+    CONFIG = load_config()
+    TARGETS = CONFIG.get("yahoo_targets", [])
+    SKIP_DOMAINS = load_skip_domains()
+    
     if not TARGETS:
-        print("No targets found in config.")
+        print("No yahoo_targets found in config.")
     else:
-        SKIP_DOMAINS = config.get("skip_domains", [])
         fetch_yahoo_news(TARGETS, SKIP_DOMAINS)
