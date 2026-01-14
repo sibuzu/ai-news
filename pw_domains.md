@@ -24,3 +24,14 @@
 - clemson.edu (克林森大學：專注半導體產業與技術 - Free)
 - datacenterdynamics.com (數據中心動態：關注半導體產業與技術 - Free)
 - extremetech.com (極速科技：關注半導體產業與技術 - Free)
+- marquette.edu (密爾沃基大學：專注半導體產業與技術 - Free)
+- mirrormedia.mg (鏡週刊：報導科技業獲利與投資動態 - Free) 
+- mozilla.org (開源 AI 策略動態 - Free)
+- pcmag.com (消費性科技評測與硬體情報 - Free)
+- pragmaticengineer.com
+- stanford.edu
+- substack.com
+- unikoshardware.com
+- vcsu.edu
+- visiontimes.com
+- wealth.com.tw

@@ -76,7 +76,7 @@ class LLMClient:
 {text}
 """
             else:
-                prompt = f"請將以下內容摘要成{length_desc}的繁體中文摘要，重點在於投資、科技、AI 或加密貨幣等相關資訊：\n\n{text}"
+                prompt = f"請將以下內容摘要成{length_desc}的繁體中文摘要：\n\n{text}"
         
         payload = {
             "model": model,
