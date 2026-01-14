@@ -6,18 +6,14 @@
 
 # Academic & Research Institutions
 ## 來自全球大專院校的新聞中心，主要分享 AI 學術研究、教學應用及產學合作的具體案例。
-- stanford.edu (史丹佛大學：數位素養與 AI 研究 - Free)
 - northwestern.edu (西北大學：醫療 AI 與 ChatGPT 應用 - Free)
 - asia.edu.tw (亞洲大學：台灣本地 AI 教學與產學訊息 - Free, AntiBot)
-- marquette.edu (馬凱特大學：AI 教學工作坊 - Free)
-- vcsu.edu (谷市州立大學：教育領域 AI 願景 - Free)
 - stpi.narl.org.tw (科技政策研究與資訊中心 - Free)
 
 # Premium Financial & Industry Subscription Media
 ## 具備深度調查報導與產業鏈分析，多數設有訂閱制或付費牆，是獲取半導體與科技內幕的重要來源。
 - theinformation.com (科技權威媒體：報導 NVIDIA 與 TSMC 核心內幕 - Subscription)
 - bloomberg.com (彭博社：全球財經動態與出口管制追蹤 - Subscription)
-- wealth.com.tw (財訊：專注台灣半導體產業鏈與投資分析 - Subscription)
 - bizjournals.com (美國地方商業週報：台積電亞利桑那廠擴張細節 - Subscription)
 - marketwatch.com (道瓊旗下媒體：市場情緒與個股動態 - Subscription)
 - wsj.com (華爾街日報 - Subscription)
@@ -31,8 +27,6 @@
 - fabricatedknowledge.com (專業半導體 Substack：深度晶片產業獲利分析 - Subscription)
 - eetimes.com (電子工程專輯 - Free, AntiBot)
 - eettaiwan.com (電子工程專輯：IC 設計與製程技術評論 - Free, AntiBot)
-- pcmag.com (消費性科技評測與硬體情報 - Free)
-- unikoshardware.com (台灣電腦硬體評測與基準測試 - Free)
 - insidehpc.com (高效能運算與超級電腦動態 - Free)
 
 # Arizona Local Media & Real Estate
@@ -54,7 +48,6 @@
 - forbes.com (富比士：關注 CES 趨勢與商業應用 - Free, AntiBot)
 - businessinsider.com (商業內幕：著名投資人觀點與市場空頭分析 - Free)
 - msn.com (微軟新聞聚合：財經與科技影音情報 - Free, Video)
-- mirrormedia.mg (鏡週刊：報導科技業獲利與投資動態 - Free)
 - pbs.org (公共電視：社會對 AI 創新與勞動影響的討論 - Free)
 - reuters.com (路透社 - Free)
 
@@ -63,10 +56,8 @@
 - mckinsey.com (麥肯錫：AI 時代的策略與領導力建議 - Free, AntiBot)
 - lilly.com (禮來藥廠：關注 AI 驅動的藥物開發 - Free)
 - ford.com (福特汽車：車載 AI 助手與自駕技術 - Free)
-- pragmaticengineer.com (資深軟體工程師視野：分析 AWS 等雲端架構 - Subscription)
 - regulatoryoversight.com (監管分析：探討 AI 法案與究責機制 - Free)
 - consumerfinancialserviceslawmonitor.com (金融法律：AI 在汽車融資與資源中心的應用 - Free, AntiBot)
-- mozilla.org (開源 AI 策略動態 - Free)
 - brookings.edu (布魯金斯學會 - Free)
 - weforum.org (世界經濟論壇 - Free)
 - laboremploymentlawblog.com (勞動與就業法律部落格 - Free)
