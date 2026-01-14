@@ -31,7 +31,10 @@
         "microsoft.com",
         "laboremploymentlawblog.com",
         "reuters.com",
-        "brookings.edu"
+        "brookings.edu",
+        "weforum.org",
+        "economist.com",
+        "forex.com"
     ],
     "google_keywords": [
         "人工智慧",
@@ -39,5 +42,85 @@
         "NVIDIA",
         "加密貨幣",
         "生成式AI"
+    ],
+    "substack_targets": [
+        {
+            "name": "Mimi_Investment",
+            "url": "https://mimivsjames.substack.com/feed",
+            "note": "中長期邏輯與台股籌碼",
+            "enabled": false
+        },
+        {
+            "name": "Mimi_Tactical",
+            "url": "https://mimivsjames2.substack.com/feed",
+            "note": "即時策略與波段操作",
+            "enabled": false
+        },
+        {
+            "name": "Bankless",
+            "url": "https://bankless.substack.com/feed",
+            "note": "DeFi、以太坊與加密資產前沿",
+            "enabled": false
+        },
+        {
+            "name": "SemiAnalysis",
+            "url": "https://www.semianalysis.com/feed",
+            "note": "最深度的 AI 晶片與 CoWoS 分析",
+            "enabled": true
+        },
+        {
+            "name": "Fabricated Knowledge",
+            "url": "https://www.fabricatedknowledge.com/feed",
+            "note": "半導體週期與基本面",
+            "enabled": true
+        },
+        {
+            "name": "Asianometry",
+            "url": "https://www.asianometry.com/feed",
+            "note": "台積電、ASML 歷史與地緣政治",
+            "enabled": true
+        },
+        {
+            "name": "More Than Moore",
+            "url": "https://morethanmoore.substack.com/feed",
+            "note": "CPU/GPU 技術架構解析",
+            "enabled": true
+        },
+        {
+            "name": "Interconnects",
+            "url": "https://www.interconnects.ai/feed",
+            "note": "LLM 訓練、評測與硬體需求",
+            "enabled": true
+        },
+        {
+            "name": "Import AI",
+            "url": "https://jack-clark.net/feed",
+            "note": "全球 AI 論文與政策綜論",
+            "enabled": true
+        },
+        {
+            "name": "Stratechery",
+            "url": "https://stratechery.com/feed",
+            "note": "科技商業戰略標配分析",
+            "enabled": true
+        },
+        {
+            "name": "The Pragmatic Engineer",
+            "url": "https://newsletter.pragmaticengineer.com/feed",
+            "note": "大廠技術架構與工程趨勢",
+            "enabled": true
+        },
+        {
+            "name": "The Transcript",
+            "url": "https://thetranscript.substack.com/feed",
+            "note": "美股科技股法說會精華 (Earnings Call)",
+            "enabled": true
+        },
+        {
+            "name": "Arthur Hayes",
+            "url": "https://cryptohayes.substack.com/feed",
+            "note": "宏觀流動性與加密貨幣走勢",
+            "enabled": true
+        }
     ]
 }

@@ -193,13 +193,12 @@ def fetch_google_news(keywords, skip_domains=None):
                 print(f"      Published At: {published_at}")
                 print("      Generating summary...")
                 try:
-                    summary_json_str = llm._call_generate(content, model="gemma3:27b-it-qat", format="json")
-                    summary_data = json.loads(summary_json_str)
+                    summary_data = llm.generate_summary(content, model="gemma3:27b-it-qat", format="json")
                     
                     summary_text = summary_data.get("summary", "")
                     keywords_list = summary_data.get("keywords", [])
                     
-                    print(f"      Summary: {summary_text}")
+                    print(f"      Summary: n={len(summary_text)} {summary_text}")
                     print(f"      Keywords: {keywords_list}")
                     
                 except Exception as e:

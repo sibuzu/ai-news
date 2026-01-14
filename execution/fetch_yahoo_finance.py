@@ -144,18 +144,7 @@ def fetch_yahoo_news(tickers, skip_domains=None):
                 # Generate Summary via LLM
                 print("  Generating summary...")
                 try:
-                    summary_json_str = llm._call_generate(content, model="gemma3:27b-it-qat", format="json")
-                    # Note: Using gemma2:27b-instruct-q4_K_M or whatever is available/default in llm_client
-                    # Explicitly defined in code to override default or ensure consistent model
-                    # But llm_client has a default. Let's use the one passed or default.
-                    
-                    # Correction: llm_client uses 'gemma3:27b-it-qat' by default. 
-                    # Let's stick to default if possible or pass specific model.
-                    # The prompt earlier used a specific default.
-                    # Let's trust the default model of the client or the one from directives if specified.
-                    # Directive didn't specify exact model name effectively, but implied standard use.
-                    
-                    summary_data = json.loads(summary_json_str)
+                    summary_data = llm.generate_summary(content, model="gemma3:27b-it-qat", format="json")
                     
                     summary_text = summary_data.get("summary", "")
                     keywords = summary_data.get("keywords", [])
@@ -186,13 +175,10 @@ def fetch_yahoo_news(tickers, skip_domains=None):
                             published_at = datetime.now()
 
                     print(f"  URL: {link}")
-                    print(f"  Summary: {summary_text}")
+                    print(f"  Summary: n={len(summary_text)} {summary_text}")
                     print(f"  Keywords: {keywords}")
                     print(f"  Published At: {published_at}")
 
-                except json.JSONDecodeError:
-                    print("  Error: LLM returned invalid JSON.")
-                    continue
                 except Exception as e:
                     print(f"  Error during LLM generation: {e}")
                     continue

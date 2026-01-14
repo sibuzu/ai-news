@@ -10,10 +10,13 @@ from execution.llm_client import LLMClient
 class TestLLMLong(unittest.TestCase):
     def setUp(self):
         self.client = LLMClient()
-        # Create a text longer than the chunk size (12000 chars)
-        # 13000 chars
-        self.long_text = "This is a repeated sentence to simulate a long document about AI and Finance. " * 200 
-        self.long_text += " [END OF DOCUMENT]"
+        # Read from long_text.txt
+        try:
+            with open("tests/long_text.txt", "r", encoding="utf-8") as f:
+                self.long_text = f.read()
+        except FileNotFoundError:
+            # Fallback if file missing
+            self.long_text = "This is a repeated sentence to simulate a long document approximately. " * 500
 
     def test_map_reduce_summary(self):
         """Test Map-Reduce logic with long text"""
@@ -24,13 +27,13 @@ class TestLLMLong(unittest.TestCase):
         try:
             # We assume Ollama is running. 
             # This test might be slow.
-            summary = self.client.generate_summary(self.long_text, model="gemma3:27b-it-qat") 
+            summary = self.client.generate_summary(self.long_text, model="gemma3:27b-it-qat", format="json") 
             
             if summary is None:
                 print("\n[WARNING] LLM Generation failed.")
             else:
                 print(f"Generated Summary Length: {len(summary)}")
-                print(f"Summary Preview: {summary[:100]}...")
+                print(f"Summary: {summary}...")
             
             self.assertIsNotNone(summary)
             # Ensure it actually produced something
