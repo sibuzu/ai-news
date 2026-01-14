@@ -48,11 +48,18 @@ def fetch_html_playwright(url, wait_time=5):
             print(f"    [Playwright] Navigating...")
             response = None
             try:
-                response = page.goto(url, timeout=60000, wait_until='domcontentloaded')
+                # Use 'commit' to return as soon as server connection is made
+                response = page.goto(url, timeout=30000, wait_until='commit')
             except PlaywrightTimeoutError:
-                print(f"    [Playwright] Warning: Navigation timeout. Attempting to read available content...")
+                print(f"    [Playwright] Warning: Navigation (commit) timeout. Anti-bot likely.")
             
             # 5. Wait for content
+            # Wait for DOM to actually populate
+            try:
+                page.wait_for_load_state('domcontentloaded', timeout=30000)
+            except PlaywrightTimeoutError:
+                 print(f"    [Playwright] Warning: DOM load timeout. Proceeding...")
+
             # Random sleep to behave like a human reading/loading
             sleep_time = random.uniform(wait_time, wait_time + 3)
             print(f"    [Playwright] Waiting {sleep_time:.2f}s...")
