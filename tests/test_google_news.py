@@ -5,7 +5,7 @@ import feedparser
 # Add parent directory to path to import from execution
 sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), '..')))
 
-from execution.fetch_common import decode_google_news_url
+from execution.fetch_common import try_local_decode_simple, resolve_redirect_safe
 
 def test_google_news_decoder():
     # RSS Feed for "Taiwan"
@@ -33,14 +33,19 @@ def test_google_news_decoder():
         print(f"Original Link: {original_link}")
         
         try:
-            # Use shared decoder
-            result = decode_google_news_url(original_link)
-          
-            if result.get("status"):
-                decoded_url = result.get("decoded_url")
-                print(f"Decoded URL: {decoded_url}")
+            # 1. Try Local Decode (Simple)
+            decoded_url = try_local_decode_simple(original_link)
+            
+            if decoded_url:
+                print(f"Decoded URL (Local): {decoded_url}")
             else:
-                print(f"result: {result}")
+                print(f"Local Decoding Failed.")
+                print("Attempting Safe Resolution (Remote Decoder with Sleep)...")
+                resolved_url = resolve_redirect_safe(original_link)
+                if resolved_url:
+                     print(f"Resolved URL (Safe): {resolved_url}")
+                else:
+                     print("Safe Resolution Failed.")
                 
         except Exception as e:
             print(f"Error decoding: {e}")

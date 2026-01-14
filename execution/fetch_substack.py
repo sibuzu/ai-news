@@ -133,6 +133,31 @@ def fetch_substack_feeds(targets, skip_domains=None):
                 # print(f"    Skipping duplicate: {title}")
                 continue
             
+            # Paywall Check
+            if any(domain in link for domain in SKIP_DOMAINS):
+                print(f"    Marking as paywalled coverage: {title}")
+                try:
+                    # Insert "paywalled" record
+                    metadata = {"rss_source": feed_url, "blog_name": name, "note": note}
+                    cursor.execute("""
+                        INSERT INTO data (source, title, keywords, summary, url, hash, paywalled, metadata, published_at)
+                        VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s)
+                    """, (
+                        "substack",
+                        title,
+                        [],
+                        "", # summary is empty
+                        link,
+                        url_hash,
+                        True, # paywalled
+                        json.dumps(metadata),
+                        published_at
+                    ))
+                    print(f"    Saved paywalled entry to DB.")
+                except Exception as e:
+                    print(f"    Error saving paywalled entry: {e}")
+                continue
+            
             # LLM Summarization
             print(f"      Published At: {published_at}")
             print(f"      Generating summary (text length={len(text_content)}) ...")

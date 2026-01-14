@@ -2,6 +2,8 @@ import os
 import json
 import hashlib
 import requests
+import time
+import random
 import psycopg2
 from datetime import datetime
 from dotenv import load_dotenv
@@ -115,5 +117,68 @@ def decode_google_news_url(google_url):
         return googlenewsdecoder.new_decoderv1(google_url)
     except Exception as e:
         print(f"googlenewsdecoder error: {e}")
-        return f"googlenewsdecoder error: {e}"
+        return {"status": False, "reason": f"googlenewsdecoder error: {e}"}
 
+def try_local_decode_simple(google_url):
+    """
+    Attempts a simple local Base64 decode.
+    Returns decoded URL if successful (contains 'http'), else None.
+    This saves a network request for older/standard URLs.
+    """
+    try:
+        # 1. Extract Base64 part
+        if "articles/" not in google_url:
+            return None
+        
+        parts = google_url.split("articles/")
+        if len(parts) < 2:
+             return None
+        
+        encoded_str = parts[1].split("?")[0]
+        
+        # 2. Fix Base64 Padding
+        missing_padding = len(encoded_str) % 4
+        if missing_padding:
+            encoded_str += "=" * (4 - missing_padding)
+        
+        # 3. Base64 Decode
+        try:
+            decoded_bytes = base64.urlsafe_b64decode(encoded_str)
+        except Exception:
+            decoded_bytes = base64.b64decode(encoded_str)
+
+        # 4. Check for URL
+        url_pattern = re.compile(rb'https?://[^\x00-\x1f\x7f-\xff\s]+')
+        match = url_pattern.search(decoded_bytes)
+        if match:
+             return match.group().decode('utf-8', errors='ignore')
+             
+    except Exception:
+        pass
+    return None
+
+def resolve_redirect_safe(google_url):
+    """
+    Safely resolves Google News redirects using googlenewsdecoder.
+    This acts as a Level 3 fallback for URLs that fail local decoding.
+    
+    CRITICAL: Includes random sleep to avoid 429 errors from Google.
+    Only called for ~10% of traffic (after title dedup and local decode).
+    """
+    try:
+        # 1. Random sleep 1.5-3.5 seconds (Important for 429 avoidance)
+        time.sleep(random.uniform(1.5, 3.5))
+        
+        # 2. Use Remote Decoder
+        # googlenewsdecoder handles the complex CBM token resolution internally
+        decoded = googlenewsdecoder.new_decoderv1(google_url)
+        
+        if decoded.get("status"):
+            return decoded.get("decoded_url")
+        else:
+            # print(f"    Remote resolution failed: {decoded.get('status')}")
+            return None
+
+    except Exception as e:
+        print(f"    Error resolving redirect for {google_url}: {e}")
+        return None

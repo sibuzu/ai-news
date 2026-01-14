@@ -1,6 +1,7 @@
 ## data
 - source: str
 - title: str
+- paywalled: bool
 - keywords: list[str]
 - summary: str
 - url: str

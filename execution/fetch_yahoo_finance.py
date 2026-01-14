@@ -95,10 +95,56 @@ def fetch_yahoo_news(tickers, skip_domains=None):
                 print(f"Processing item: [{ticker_symbol}] {title}")
 
 
+                # Extract published_at (Moved up)
+                provider_publish_time = item.get("providerPublishTime")
+                if provider_publish_time:
+                    published_at = datetime.fromtimestamp(provider_publish_time)
+                else:
+                    # Fallback try to find pubDate in item or item['content']
+                    pubDate = item.get("pubDate")
+                    if not pubDate and "content" in item:
+                         pubDate = item["content"].get("pubDate")
+
+                    if pubDate:
+                         try:
+                             published_at = datetime.strptime(pubDate, "%Y-%m-%dT%H:%M:%SZ")
+                         except ValueError:
+                             # Try another common format or just fallback
+                             try:
+                                 published_at = datetime.strptime(pubDate, "%Y-%m-%d %H:%M:%S")
+                             except:
+                                 print(f"Warning: Failed to parse pubDate: {pubDate}. Using now().")
+                                 published_at = datetime.now()
+                    else:
+                        # Final fallback
+                        print("Warning: No date found. Using now().")
+                        published_at = datetime.now()
+
                 # Skip paywalled domains
                 SKIP_DOMAINS = skip_domains or []
                 if any(domain in link for domain in SKIP_DOMAINS):
-                    print(f"  Skipping paywalled content. {link}")
+                    print(f"  Skipping paywalled content: {link}")
+                    try:
+                        metadata = item.copy()
+                        if "link" in metadata: del metadata["link"]
+                        
+                        cursor.execute("""
+                            INSERT INTO data (source, title, keywords, summary, url, hash, paywalled, metadata, published_at)
+                            VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s)
+                        """, (
+                            "yahoo_finance",
+                            title,
+                            [],
+                            "", # summary is empty
+                            link,
+                            url_hash,
+                            True, # Paywalled
+                            json.dumps(metadata),
+                            published_at
+                        ))
+                        print(f"  Saved paywalled entry to DB.")
+                    except Exception as e:
+                         print(f"  Error saving paywalled entry: {e}")
                     continue
                 
                 # Fetch Content
@@ -116,30 +162,9 @@ def fetch_yahoo_news(tickers, skip_domains=None):
                     summary_text = summary_data.get("summary", "")
                     keywords = summary_data.get("keywords", [])
                     
-                    # Extract published_at from metadata
-                    provider_publish_time = item.get("providerPublishTime")
-                    if provider_publish_time:
-                        published_at = datetime.fromtimestamp(provider_publish_time)
-                    else:
-                        # Fallback try to find pubDate in item or item['content']
-                        pubDate = item.get("pubDate")
-                        if not pubDate and "content" in item:
-                             pubDate = item["content"].get("pubDate")
+                    
+                    # Extract published_at (Moved up)
 
-                        if pubDate:
-                             try:
-                                 published_at = datetime.strptime(pubDate, "%Y-%m-%dT%H:%M:%SZ")
-                             except ValueError:
-                                 # Try another common format or just fallback
-                                 try:
-                                     published_at = datetime.strptime(pubDate, "%Y-%m-%d %H:%M:%S")
-                                 except:
-                                     print(f"Warning: Failed to parse pubDate: {pubDate}. Using now().")
-                                     published_at = datetime.now()
-                        else:
-                            # Final fallback
-                            print("Warning: No date found. Using now().")
-                            published_at = datetime.now()
 
                     print(f"  URL: {link}")
                     print(f"  Summary: n={len(summary_text)} {summary_text}")

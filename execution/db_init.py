@@ -80,6 +80,7 @@ def init_schema():
                 summary TEXT,
                 url TEXT,
                 hash TEXT UNIQUE,
+                paywalled BOOLEAN DEFAULT FALSE,
                 metadata JSONB DEFAULT '{}'::jsonb,
                 published_at TIMESTAMP WITH TIME ZONE,
                 created_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP
