@@ -1,6 +1,6 @@
 import json
 import feedparser
-import googlenewsdecoder
+
 from urllib.parse import quote
 from datetime import datetime
 from email.utils import parsedate_to_datetime
@@ -12,7 +12,9 @@ from fetch_common import (
     log_error_url,
     load_config,
     load_skip_domains,
-    fetch_html
+    load_skip_domains,
+    fetch_html,
+    decode_google_news_url
 )
 
 def fetch_content(url):
@@ -93,16 +95,16 @@ def fetch_google_news(keywords, skip_domains=None):
                     else:
                         published_at = datetime.now()
 
-                    # 7-day filter logic
-                    if published_at.tzinfo:
-                            now_aware = datetime.now().astimezone(published_at.tzinfo)
-                            if (now_aware - published_at).days > 7:
-                                print(f"      Skipping: Older than 7 days ({published_at})")
-                                continue
-                    else:
-                        if (datetime.now() - published_at).days > 7:
-                                print(f"      Skipping: Older than 7 days ({published_at})")
-                                continue
+                    # 7-day filter logic (Disabled by user request, rely on RSS 'when:7d')
+                    # if published_at.tzinfo:
+                    #         now_aware = datetime.now().astimezone(published_at.tzinfo)
+                    #         if (now_aware - published_at).days > 7:
+                    #             print(f"      Skipping: Older than 7 days ({published_at})")
+                    #             continue
+                    # else:
+                    #     if (datetime.now() - published_at).days > 7:
+                    #             print(f"      Skipping: Older than 7 days ({published_at})")
+                    #             continue
 
                 except Exception as e:
                     print(f"      Date parsing warning: {e}")
@@ -110,7 +112,7 @@ def fetch_google_news(keywords, skip_domains=None):
                 
                 # 1. Decode URL
                 try:
-                    decoded = googlenewsdecoder.new_decoderv1(google_link)
+                    decoded = decode_google_news_url(google_link)
                     if decoded.get("status"):
                         final_link = decoded.get("decoded_url")
                     else:

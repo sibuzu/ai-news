@@ -5,6 +5,9 @@ import requests
 import psycopg2
 from datetime import datetime
 from dotenv import load_dotenv
+import base64
+import re
+import googlenewsdecoder
 
 load_dotenv()
 
@@ -103,3 +106,14 @@ def fetch_html(url, timeout=15):
     except Exception as e:
         print(f"    Failed to fetch {url}: {e}")
         return None
+
+def decode_google_news_url(google_url):
+    """
+    Decodes Google News RSS URLs using googlenewsdecoder.
+    """
+    try:
+        return googlenewsdecoder.new_decoderv1(google_url)
+    except Exception as e:
+        print(f"googlenewsdecoder error: {e}")
+        return f"googlenewsdecoder error: {e}"
+

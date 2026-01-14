@@ -1,5 +1,11 @@
+import sys
+import os
 import feedparser
-import googlenewsdecoder
+
+# Add parent directory to path to import from execution
+sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), '..')))
+
+from execution.fetch_common import decode_google_news_url
 
 def test_google_news_decoder():
     # RSS Feed for "Taiwan"
@@ -27,18 +33,18 @@ def test_google_news_decoder():
         print(f"Original Link: {original_link}")
         
         try:
-            # Use new_decoderv1 as requested
-            result = googlenewsdecoder.new_decoderv1(original_link)
-            
+            # Use shared decoder
+            result = decode_google_news_url(original_link)
+          
             if result.get("status"):
                 decoded_url = result.get("decoded_url")
                 print(f"Decoded URL: {decoded_url}")
             else:
-                print("Decoding Failed: Status is False")
-                print(f"Result: {result}")
+                print(f"result: {result}")
                 
         except Exception as e:
             print(f"Error decoding: {e}")
 
 if __name__ == "__main__":
     test_google_news_decoder()
+

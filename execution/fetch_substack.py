@@ -88,9 +88,9 @@ def fetch_substack_feeds(targets, skip_domains=None):
                 else:
                      delta = datetime.now() - published_at
 
-                if delta.days > 14:
-                     print(f"    Skipping: Older than 14 days ({published_at})")
-                     continue
+                # if delta.days > 14:
+                #      print(f"    Skipping: Older than 14 days ({published_at})")
+                #      continue
 
             except Exception as e:
                 print(f"    Date warning: {e}")
