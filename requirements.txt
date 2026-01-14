@@ -9,3 +9,5 @@ python-pptx
 apscheduler
 python-dotenv
 yfinance
+googlenewsdecoder
+feedparser

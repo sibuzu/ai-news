@@ -5,11 +5,39 @@
         "TSM",
         "AAPL",
         "MSFT",
-        "GOOGL"
+        "GOOGL",
+        "MSTR",
+        "META",
+        "BMNR",
+        "AXTI",
+        "TSLA",
+        "AVGO",
+        "MU",
+        "AMZN",
+        "NBIS",
+        "PLTR",
+        "SPY",
+        "VOO",
+        "QQQ",
+        "MAGS"
     ],
     "skip_domains": [
         "investors.com",
         "barrons.com",
-        "wsj.com"
+        "wsj.com",
+        "stpi.narl.org.tw",
+        "facebook.com",
+        "money.udn.com",
+        "microsoft.com",
+        "laboremploymentlawblog.com",
+        "reuters.com",
+        "brookings.edu"
+    ],
+    "google_keywords": [
+        "人工智慧",
+        "台積電",
+        "NVIDIA",
+        "加密貨幣",
+        "生成式AI"
     ]
 }

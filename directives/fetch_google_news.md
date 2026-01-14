@@ -12,13 +12,31 @@
 **Process**:
 1. Load configuration from `aiDB_config.json`.
 2. Retrieve target keywords.
-3. For each keyword:
-    a. Construct RSS URL: `https://news.google.com/rss/search?q={KEYWORD}&hl=zh-TW&gl=TW&ceid=TW:zh-Hant`
+3. For each search_keyword:
+    a. Construct RSS URL: `https://news.google.com/rss/search?q={KEYWORD}&hl=zh-TW&gl=TW&ceid=TW:zh-Hant` and English `https://news.google.com/rss/search?q={KEYWORD}&hl=en-US&gl=US&ceid=US:en-US` and the latest 7 days.
     b. Parse RSS feed (XML).
-    c. Extract title, link, pubDate.
-    d. Check for duplicates in DB.
-    e. Insert into `items` table with `source_id` "Google News".
-3. Log results.
+    c. Extract title, link, published date.
+    d. decode link using googlenewsdecoder and calc hash of decoded link
+    e. Check if hash already exists in DB (`data` table).
+    f. If exists or paid content, skip. If not, continue.
+    g. Use Ollama LLM to generate summary.
+        input: {title: title, content: content}
+        output: ask LLM to return required json format 
+        {
+            "summary": text (300 words summary)
+            "keywords": ["keyword1", "keyword2", ...]
+        }
+    h. insert into `data` table with 
+        source: 'google_news'
+        title: title
+        keywords: keywords
+        summary: summary
+        url: url
+        hash: hash of url
+        metadata: {}
+        published_at: published_date (if available, otherwise current date)
+        
+4. Log results.
 
 **Output**:
-- News items in `items` table.
+- News items in `data` table.

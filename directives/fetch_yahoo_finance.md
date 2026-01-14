@@ -17,7 +17,7 @@
     b. Extract title, link, publisher, timestamp.
     c. link is likely format as {'url': 'https://finance...', 'site': ...}
     d. calc hash of url of link
-    c. Check if url already exists in DB (`data` table).
+    c. Check if hash already exists in DB (`data` table).
     d. If exists, skip. If not, continue.
     e. Get content from url.
     f. find published_at from ( metadata like "pubDate": "2026-01-13T16:30:50Z")

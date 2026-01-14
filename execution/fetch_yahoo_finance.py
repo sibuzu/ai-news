@@ -38,7 +38,12 @@ def fetch_content(url):
             'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/91.0.4472.124 Safari/537.36'
         }
         response = requests.get(url, headers=headers, timeout=10)
-        response.raise_for_status()
+        try:
+            response.raise_for_status()
+        except requests.exceptions.HTTPError as e:
+            if response.status_code == 403:
+                log_error_url(url, "Forbidden (403)")
+            raise e
         soup = BeautifulSoup(response.content, 'html.parser')
         
         # Try to find the main article content. This is a heuristic.
@@ -60,6 +65,14 @@ def fetch_content(url):
     except Exception as e:
         print(f"Error fetching content from {url}: {e}")
         return None
+
+def log_error_url(url, reason):
+    """Log forbidden or empty content URLs to a file."""
+    try:
+        with open("url_error.txt", "a", encoding="utf-8") as f:
+            f.write(f"{datetime.now().isoformat()} - {reason} - {url}\n")
+    except Exception as e:
+        print(f"Error logging failed URL: {e}")
 
 def fetch_yahoo_news(tickers, skip_domains=None):
     conn = get_db_connection()
@@ -118,13 +131,14 @@ def fetch_yahoo_news(tickers, skip_domains=None):
                 # Skip paywalled domains
                 SKIP_DOMAINS = skip_domains or []
                 if any(domain in link for domain in SKIP_DOMAINS):
-                    print(f"  Skipping paywalled content: {link}")
+                    print(f"  Skipping paywalled content. {link}")
                     continue
                 
                 # Fetch Content
                 content = fetch_content(link)
                 if not content or len(content) < 100:
-                    print(f"  Skipping: Content too short or empty.")
+                    print(f"  Skipping: Content too short or empty. {link}")
+                    log_error_url(link, f"Content too short/empty (n={len(content) if content else 0})")
                     continue
 
                 # Generate Summary via LLM
@@ -171,6 +185,7 @@ def fetch_yahoo_news(tickers, skip_domains=None):
                             print("Warning: No date found. Using now().")
                             published_at = datetime.now()
 
+                    print(f"  URL: {link}")
                     print(f"  Summary: {summary_text}")
                     print(f"  Keywords: {keywords}")
                     print(f"  Published At: {published_at}")
