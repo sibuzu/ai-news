@@ -36,10 +36,14 @@ def fetch_content(url):
         candidates.append(soup.find('div', class_='foolcom-grid-content-sidebar')) # Motley Fool
         candidates.append(soup.find('div', class_='article-body'))
         candidates.append(soup.find('div', class_='available-content')) # Substack
+        candidates.append(soup.find('div', class_='WYSIWYGArticle')) # Investing.com legacy
+        candidates.append(soup.find('div', class_=lambda x: x and 'article_WYSIWYG' in x)) # Investing.com modern
         
         # 3. Generic IDs
         candidates.append(soup.find('div', id='content-page')) # Motley Fool wrapper
         candidates.append(soup.find('div', id='content'))
+        candidates.append(soup.find('div', id='article-content'))
+        candidates.append(soup.find('div', id='article')) # Investing.com wrapper
         
         best_element = None
         max_len = 0
