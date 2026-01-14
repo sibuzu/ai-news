@@ -20,6 +20,9 @@ DB_PASSWORD = os.getenv("DB_PASSWORD", "password")
 DB_HOST = os.getenv("DB_HOST", "localhost")
 DB_PORT = os.getenv("DB_PORT", "5432")
 
+# Global Rate Limiter
+LAST_DECODE_CALL_TIME = 0
+
 def get_db_connection():
     """Establish and return a database connection."""
     return psycopg2.connect(
@@ -112,8 +115,22 @@ def fetch_html(url, timeout=15):
 def decode_google_news_url(google_url):
     """
     Decodes Google News RSS URLs using googlenewsdecoder.
+    Includes a rate-limit protector: if < 1s since last call, sleeps 1-3s.
     """
+    global LAST_DECODE_CALL_TIME
     try:
+        # Rate Limiter Protector
+        current_time = time.time()
+        time_diff = current_time - LAST_DECODE_CALL_TIME
+        
+        if time_diff < 1.0:
+            sleep_time = random.uniform(1.0, 3.0)
+            print(f"    [Protector] Sleeping {sleep_time:.2f}s (Last call {time_diff:.2f}s ago)")
+            time.sleep(sleep_time)
+        
+        # Update last call time (after sleep if any)
+        LAST_DECODE_CALL_TIME = time.time()
+
         return googlenewsdecoder.new_decoderv1(google_url)
     except Exception as e:
         print(f"googlenewsdecoder error: {e}")
@@ -123,9 +140,14 @@ def try_local_decode_simple(google_url):
     """
     Attempts a simple local Base64 decode.
     Returns decoded URL if successful (contains 'http'), else None.
-    This saves a network request for older/standard URLs.
+    
+    NOTE: Fails for 2024+ 'CBM' style URLs which require remote resolution.
     """
     try:
+        # 0. Fast-fail for CBM URLs (require remote decoder)
+        if "articles/CBM" in google_url:
+            return None
+
         # 1. Extract Base64 part
         if "articles/" not in google_url:
             return None

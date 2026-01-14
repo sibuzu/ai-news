@@ -13,8 +13,8 @@ from fetch_common import (
     load_config,
     load_skip_domains,
     fetch_html,
-    try_local_decode_simple,
-    resolve_redirect_safe
+    fetch_html,
+    decode_google_news_url
 )
 
 def fetch_content(url):
@@ -108,19 +108,12 @@ def fetch_google_news(keywords, skip_domains=None):
                 # 2. Decode/Resolve Strategy
                 final_link = None
                 
-                # Attempt 2A: Simple Local Decode (Fast, no network)
-                decoded_url = try_local_decode_simple(google_link)
-                if decoded_url:
-                    final_link = decoded_url
-                    # print(f"      Local decoded: {final_link}")
+                decode_result = decode_google_news_url(google_link)
+                if decode_result.get("status"):
+                    final_link = decode_result.get("decoded_url")
                 else:
-                     # Attempt 2B: Safe Resolve (Remote Decoder with Sleep)
-                     # print(f"      Local decode failed. Trying safe resolution...")
-                     final_link = resolve_redirect_safe(google_link)
-                     
-                     if not final_link:
-                          print(f"      Resolution failed for: {title}")
-                          continue
+                    # print(f"      Resolution failed for: {title}")
+                    continue
                     
                 if not final_link:
                     continue
