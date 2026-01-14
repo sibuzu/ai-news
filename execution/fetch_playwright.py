@@ -25,7 +25,8 @@ def fetch_html_playwright(url, wait_time=5):
                 args=[
                     '--disable-blink-features=AutomationControlled',
                     '--no-sandbox',
-                    '--disable-setuid-sandbox'
+                    '--disable-setuid-sandbox',
+                    '--disable-http2'
                 ]
             )
             
