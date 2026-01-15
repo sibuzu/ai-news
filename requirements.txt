@@ -12,3 +12,4 @@ yfinance
 googlenewsdecoder
 feedparser
 playwright
+curl_cffi

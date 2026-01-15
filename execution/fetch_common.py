@@ -143,60 +143,92 @@ def load_pw_domains(filepath="utils/pw_domains.md"):
 
 def fetch_html(url, timeout=15):
     """
-    Fetch HTML content from a URL with robust headers and error handling.
-    Implements proactive routing for domains requiring Playwright.
+    Fetch HTML content using a smart strategy:
+    1. Check pw_domains -> Playwright direct.
+    2. Try curl_cffi.
+    3. If empty/blocked/redirect -> Playwright fallback.
     """
-    # 0. Proactive Routing check
+    
+    # 0. Proactive Routing check (pw_domains)
     pw_domains = load_pw_domains()
     if any(domain in url for domain in pw_domains):
-        print(f"    [Routing] URL matches pw_domains. Using Playwright...")
-        try:
-            try:
-                from .fetch_playwright import fetch_html_playwright
-            except ImportError:
-                from fetch_playwright import fetch_html_playwright
-                
-            content = fetch_html_playwright(url)
-            if content:
-                print("    [Playwright] Fetch successful.")
-                return content.encode('utf-8')
-            else:
-                 log_error_url(url, "Playwright Fetch Failed")
-                 return None
-        except Exception as pw_e:
-             print(f"    [Playwright] Execution Error: {pw_e}")
-             log_error_url(url, "Playwright Error")
-             return None
+        print(f"    [SmartFetch] Domain matches pw_domains. Mode: Playwright Direct.")
+        return _fetch_playwright(url)
 
+    # 1. Try curl_cffi (Fast)
+    try:
+        from curl_cffi import requests as cffi_requests
+        
+        # Impersonate Chrome to avoid basic blocking
+        response = cffi_requests.get(
+            url, 
+            impersonate="chrome120", 
+            timeout=timeout,
+            headers={
+                'Accept': 'text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,*/*;q=0.8',
+                'Accept-Language': 'en-US,en;q=0.9'
+            }
+        )
+        
+        # 2. Analyze Response
+        content_len = len(response.text)
+        is_empty = content_len < 1000
+        is_blocked = response.status_code in [403, 503, 429] 
+        # "window.location" often implies JS redirect (antibot)
+        is_redirect_page = "window.location" in response.text or "challenge-platform" in response.text
+
+        if is_empty or is_blocked or is_redirect_page:
+            reason = []
+            if is_empty: reason.append(f"Small Content ({content_len}b)")
+            if is_blocked: reason.append(f"Status {response.status_code}")
+            if is_redirect_page: reason.append("JS Redirect Detected")
+            
+            print(f"    [SmartFetch] Obstacle detected: {', '.join(reason)}. Switching to Playwright...")
+            return _fetch_playwright(url)
+            
+        return response.content
+        
+    except ImportError:
+         print("    [SmartFetch] curl_cffi not found. Falling back to requests.")
+         # Fallback to requests if curl_cffi missing (dev safety) or maybe direct PW?
+         return _fetch_requests_fallback(url, timeout)
+    except Exception as e:
+        print(f"    [SmartFetch] Error during fast fetch: {e}. Switching to Playwright...")
+        return _fetch_playwright(url)
+
+def _fetch_playwright(url):
+    """Helper to load Playwright fetcher dynamically."""
+    try:
+        try:
+            from .fetch_playwright import fetch_html_playwright
+        except ImportError:
+            from fetch_playwright import fetch_html_playwright
+            
+        content = fetch_html_playwright(url)
+        if content:
+            print("    [Playwright] Fetch successful.")
+            return content.encode('utf-8')
+        else:
+            log_error_url(url, "Playwright Fetch Failed")
+            return None
+    except Exception as pw_e:
+            print(f"    [Playwright] Execution Error: {pw_e}")
+            log_error_url(url, "Playwright Error")
+            return None
+
+def _fetch_requests_fallback(url, timeout):
+    """Legacy requests logic for backup."""
     headers = {
         'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36',
-        'Accept': 'text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8',
-        'Accept-Language': 'en-US,en;q=0.9',
     }
-    
-    # First attempt
     try:
         response = requests.get(url, headers=headers, timeout=timeout)
-        response.raise_for_status()
-        return response.content
-    except requests.exceptions.HTTPError as e:
         if response.status_code == 403:
-            log_error_url(url, "Forbidden (403)")
-            return None
-        # Don't fail immediately, try verify=False?
-        print(f"    HTTP Error {e}. Retrying with verify=False...")
-    except Exception as e:
-         print(f"    Network Error: {e}. Retrying with verify=False...")
-
-    # Retry with verify=False for certain SSL issues or strict sites
-    try:
-        import urllib3
-        urllib3.disable_warnings(urllib3.exceptions.InsecureRequestWarning)
-        response = requests.get(url, headers=headers, timeout=timeout, verify=False)
-        response.raise_for_status()
+             print("    [Legacy] 403 Forbidden.")
+             return None
         return response.content
     except Exception as e:
-        print(f"    Failed to fetch {url}: {e}")
+        print(f"    [Legacy] Error: {e}")
         return None
 
 def decode_google_news_url(google_url):

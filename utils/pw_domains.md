@@ -35,3 +35,4 @@
 - vcsu.edu
 - visiontimes.com
 - wealth.com.tw
+- facebook.com (社群媒體平台 - Free)
