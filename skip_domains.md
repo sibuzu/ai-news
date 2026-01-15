@@ -20,6 +20,7 @@
 - barrons.com (巴倫週刊 - Subscription)
 - economist.com (經濟學人 - Subscription)
 - investors.com (IBD 投資者日報 - Subscription)
+- fabricatedknowledge.com
 
 # Semiconductor & Tech Industry Specialized
 ## 專注於半導體技術、電子工程、硬體評測與高效能運算的垂直產業媒體。

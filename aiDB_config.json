@@ -1,6 +1,10 @@
 {
     "yahoo_targets": [
         "2330.TW",
+        "2344.TW",
+        "3711.TW",
+        "3006.TW",
+        "2454.TW",
         "NVDA",
         "TSM",
         "AAPL",
@@ -19,14 +23,98 @@
         "SPY",
         "VOO",
         "QQQ",
+        "QCOM",
         "MAGS"
     ],
     "google_keywords": [
-        "人工智慧",
-        "台積電",
-        "NVIDIA",
-        "加密貨幣",
-        "生成式AI"
+        [
+            "CoWoS",
+            "SoIC",
+            "FOPLP",
+            "Chiplet",
+            "2nm",
+            "14A",
+            "玻璃基板",
+            "CPO",
+            "矽光子",
+            "Quantum Computing"
+        ],
+        [
+            "GPU",
+            "TPU",
+            "ASIC",
+            "LPU",
+            "HBM",
+            "HBM3e",
+            "DRAM",
+            "SRAM",
+            "FPGA",
+            "800G",
+            "1.6T"
+        ],
+        [
+            "NVIDIA",
+            "AMD",
+            "Broadcom",
+            "TSMC",
+            "ASML",
+            "Groq",
+            "OpenAI",
+            "DeepSeek",
+            "Microsoft"
+        ],
+        [
+            "Google",
+            "Apple",
+            "Meta",
+            "Amazon",
+            "Tesla",
+            "xAI",
+            "iPhone AI",
+            "Android AI"
+        ],
+        [
+            "AI伺服器",
+            "AI Server",
+            "廣達",
+            "緯穎",
+            "鴻海",
+            "Foxconn",
+            "台達電",
+            "液冷",
+            "散熱"
+        ],
+        [
+            "台積電",
+            "聯發科",
+            "創意",
+            "世芯",
+            "欣興",
+            "力成",
+            "世界先進",
+            "群創"
+        ],
+        [
+            "Gemini",
+            "Claude",
+            "ChatGPT",
+            "LLM",
+            "AGI",
+            "Generative AI",
+            "Physical AI",
+            "AI Agent"
+        ],
+        [
+            "Bitcoin",
+            "Ethereum",
+            "SOLANA",
+            "MSTR",
+            "Crypto",
+            "Binance",
+            "Fed",
+            "US Tariffs",
+            "Forex"
+        ]
     ],
     "substack_targets": [
         {

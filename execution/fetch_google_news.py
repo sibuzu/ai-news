@@ -86,14 +86,33 @@ def fetch_google_news(keywords, skip_domains=None):
     llm = LLMClient()
     SKIP_DOMAINS = skip_domains or []
 
-    for keyword in keywords:
+    for keyword_item in keywords:
+        # Support list format for OR queries: ["A", "B"] -> "A OR B"
+        if isinstance(keyword_item, list):
+            terms = []
+            for term in keyword_item:
+                if " " in term:
+                    terms.append(f'"{term}"')
+                else:
+                    terms.append(term)
+            keyword = " OR ".join(terms)
+        else:
+            keyword = keyword_item
+            
         print(f"\nFetching Google News for '{keyword}'...")
-        encoded_keyword = quote(keyword)
+        
+        # Define negative keywords to filter noise
+        negatives_en = ' -"daily brief" -"market wrap" -"live updates" -"newsletter"'
+        negatives_zh = ' -今日報 -盤後簡報 -股市即時'
+
+        # Construct region-specific queries with negatives
+        q_en = quote(keyword + negatives_en)
+        q_zh = quote(keyword + negatives_zh)
         
         # Dual-region feeds with 7-day filter
         rss_urls = [
-            f"https://news.google.com/rss/search?q={encoded_keyword}+when:7d&hl=en-US&gl=US&ceid=US:en-US",
-            f"https://news.google.com/rss/search?q={encoded_keyword}+when:7d&hl=zh-TW&gl=TW&ceid=TW:zh-Hant",
+            f"https://news.google.com/rss/search?q={q_en}+when:7d&hl=en-US&gl=US&ceid=US:en-US",
+            f"https://news.google.com/rss/search?q={q_zh}+when:7d&hl=zh-TW&gl=TW&ceid=TW:zh-Hant",
         ]
         
         for rss_url in rss_urls:
