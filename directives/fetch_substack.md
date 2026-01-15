@@ -3,18 +3,19 @@
 **Goal**: Fetch latest posts from specified Substack newsletters, summarize them using LLM, and store them in the database.
 
 ## 1. Inputs
-- **Config**: `aiDB_config.json` containing a list of `substack_targets`.
+- **Config**: DB Table `config` (fallback: `utils/aiDB_config.json`) containing a list of `substack_targets`.
   - Format: List of Substack URLs or IDs (e.g., `["https://newsletter.pragmaticengineer.com", "blog.cryptostars.is"]`).
   - The script should automatically append `/feed` to these URLs to get the RSS feed.
 
 ## 2. Tools & Libraries
 - `feedparser`: To parse Substack RSS feeds.
-- `requests` + `BeautifulSoup`: To fetch full content if RSS content is truncated (optional, Substack RSS is often rich).
+- `fetch_common` (Smart Fetch): To fetch full content using `curl_cffi` or Playwright.
+- `curl_cffi`: Required for Smart Fetch.
 - `LLMClient`: To generate JSON summaries (Summary, Keywords).
 - `psycopg2`: To insert data into PostgreSQL (`data` table).
 
 ## 3. Process Flow
-1. **Load Config**: Read `substack_targets` and `skip_domains` from `aiDB_config.json`.
+1. **Load Config**: Read `substack_targets` from Database (fallback: `utils/aiDB_config.json`).
 2. **Iterate Targets**:
    - Construct RSS URL: `target_url + "/feed"`.
    - Parse feed using `feedparser`.
@@ -23,10 +24,10 @@
    - **Deduplication**: Calculate SHA256 hash of the *Link*. Check `data` table (hash) to skip duplicates.
    - **Content Extraction**:
      - Prefer `entry.content` or `entry.description` from RSS.
-     - If content is short (< 500 chars), attempt to scrape the `Link` using `requests` + `BeautifulSoup` (standard article body extraction).
+     - If content is short (< 500 chars), use `Smart Fetch` (`fetch_common.py`) to retrieve full content.
    - **Content Filtering**:
      - Skip if content is empty or too short.
-     - Skip if URL domain matches `skip_domains`.
+     - **Note**: Substack fetcher explicitly ignores `skip_domains` filtering (fetches all targets).
 4. **LLM Processing**:
    - Use `LLMClient` to generate a JSON summary.
    - Model: `gemma3:27b-it-qat` (or configured default).

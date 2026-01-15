@@ -17,7 +17,7 @@
 13. 文件說明以中文為主。
 
 ----
-Additional Notes:
+## Additional Notes:
 
 1. 增加 tests/ 目錄，下面有 test_db, test_llm, test_google_news, test_yahoo_finance 與其他 agent test cases, 可以快速測試是否正常連線。
-2. keywords, targets 等字串，存在 aiDB_config.json (json format)。
+2. keywords, targets 等字串，存在 `utils/aiDB_config.json` (json format)。
