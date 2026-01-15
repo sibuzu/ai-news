@@ -108,7 +108,7 @@ def main():
         
         # 2. Process Config (aiDB_config.json)
         print("\nProcessing aiDB_config.json...")
-        config_data = load_json_file("aiDB_config.json")
+        config_data = load_json_file("utils/aiDB_config.json")
         if config_data:
             # Flatten or store as single blob? 
             # Plan says: key/value. Let's store top-level keys as separate rows
@@ -136,8 +136,8 @@ def main():
         cursor.execute("TRUNCATE TABLE domains;")
         
         domain_files = [
-            ("pw_domains.md", "pw"),
-            ("skip_domains.md", "skip")
+            ("utils/pw_domains.md", "pw"),
+            ("utils/skip_domains.md", "skip")
         ]
         
         total_domains = 0

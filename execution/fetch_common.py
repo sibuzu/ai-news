@@ -45,7 +45,7 @@ def log_error_url(url, reason):
     except Exception as e:
         print(f"Error logging failed URL: {e}")
 
-def load_config(filepath="aiDB_config.json"):
+def load_config(filepath="utils/aiDB_config.json"):
     """Load configuration from DB, fallback to JSON file."""
     try:
         conn = get_db_connection()
@@ -72,7 +72,7 @@ def load_config(filepath="aiDB_config.json"):
         print(f"Config file not found: {filepath}. Using defaults/empty.")
         return {}
 
-def load_skip_domains(filepath="skip_domains.md"):
+def load_skip_domains(filepath="utils/skip_domains.md"):
     """Load skip domains from DB, fallback to markdown file."""
     try:
         conn = get_db_connection()
@@ -107,7 +107,7 @@ def load_skip_domains(filepath="skip_domains.md"):
         print(f"Error loading skip domains: {e}")
         return []
 
-def load_pw_domains(filepath="pw_domains.md"):
+def load_pw_domains(filepath="utils/pw_domains.md"):
     """Load pw domains from DB, fallback to markdown file."""
     try:
         conn = get_db_connection()
