@@ -8,7 +8,6 @@ services:
     container_name: aidb_service
     restart: unless-stopped
     volumes:
-      - ../../:/app
       - /etc/timezone:/etc/timezone:ro
       - /etc/localtime:/etc/localtime:ro
     environment:

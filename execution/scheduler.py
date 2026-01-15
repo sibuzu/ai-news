@@ -68,7 +68,7 @@ if __name__ == "__main__":
     
     # Schedule: Every 8 hours (00:00, 08:00, 16:00)
     # Cron format: minute=0, hour='0,8,16'
-    scheduler.add_job(job_fetch_all, 'cron', hour='0,8,16', minute=0)
+    scheduler.add_job(job_fetch_all, 'cron', hour='0,8,16', minute=0, misfire_grace_time=3600, coalesce=True)
     
     logging.info("Scheduler started.")
     logging.info("Jobs scheduled at: 00:00, 08:00, 16:00 daily.")
