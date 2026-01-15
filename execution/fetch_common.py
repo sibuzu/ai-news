@@ -46,7 +46,25 @@ def log_error_url(url, reason):
         print(f"Error logging failed URL: {e}")
 
 def load_config(filepath="aiDB_config.json"):
-    """Load configuration from a JSON file."""
+    """Load configuration from DB, fallback to JSON file."""
+    try:
+        conn = get_db_connection()
+        cursor = conn.cursor()
+        cursor.execute("SELECT key, value FROM config")
+        rows = cursor.fetchall()
+        cursor.close()
+        conn.close()
+        
+        if rows:
+            config = {}
+            for key, val in rows:
+                config[key] = val
+            print("  [Config] Loaded from DB.")
+            return config
+    except Exception as e:
+        print(f"  [Config] DB Load Failed: {e}. Falling back to file.")
+
+    # Fallback
     try:
         with open(filepath, "r", encoding="utf-8") as f:
             return json.load(f)
@@ -55,7 +73,23 @@ def load_config(filepath="aiDB_config.json"):
         return {}
 
 def load_skip_domains(filepath="skip_domains.md"):
-    """Load skip domains from a markdown file (parsing bullet points)."""
+    """Load skip domains from DB, fallback to markdown file."""
+    try:
+        conn = get_db_connection()
+        cursor = conn.cursor()
+        cursor.execute("SELECT domain FROM domains WHERE type = 'skip'")
+        rows = cursor.fetchall()
+        cursor.close()
+        conn.close()
+        
+        if rows:
+            domains = [r[0] for r in rows]
+            # print(f"  [SkipDomains] Loaded {len(domains)} from DB.")
+            return domains
+    except Exception as e:
+        print(f"  [SkipDomains] DB Load Failed: {e}. Falling back to file.")
+
+    # Fallback
     if not os.path.exists(filepath):
         return []
     try:
@@ -64,9 +98,7 @@ def load_skip_domains(filepath="skip_domains.md"):
             for line in f:
                 line = line.strip()
                 if line.startswith("- "):
-                    # Extract domain: "- domain (comment)" -> "domain"
                     content = line[2:].strip()
-                    # Split by space to get just the domain part before any comments/parentheses
                     domain = content.split(' ')[0] 
                     if domain:
                         domains.append(domain)
@@ -76,7 +108,23 @@ def load_skip_domains(filepath="skip_domains.md"):
         return []
 
 def load_pw_domains(filepath="pw_domains.md"):
-    """Load domains that require Playwright from a markdown file."""
+    """Load pw domains from DB, fallback to markdown file."""
+    try:
+        conn = get_db_connection()
+        cursor = conn.cursor()
+        cursor.execute("SELECT domain FROM domains WHERE type = 'pw'")
+        rows = cursor.fetchall()
+        cursor.close()
+        conn.close()
+        
+        if rows:
+            domains = [r[0] for r in rows]
+            # print(f"  [PWDomains] Loaded {len(domains)} from DB.")
+            return domains
+    except Exception as e:
+        print(f"  [PWDomains] DB Load Failed: {e}. Falling back to file.")
+
+    # Fallback
     if not os.path.exists(filepath):
         return []
     try:
@@ -85,7 +133,6 @@ def load_pw_domains(filepath="pw_domains.md"):
             for line in f:
                 line = line.strip()
                 if line.startswith("- "):
-                    # Extract domain: "- domain"
                     domain = line[2:].strip().split(' ')[0]
                     if domain:
                         domains.append(domain)

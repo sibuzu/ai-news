@@ -15,7 +15,6 @@
 - barrons.com (巴倫週刊)
 - bloomberg.com (彭博社)
 - economist.com (經濟學人)
-- fabricatedknowledge.com (半導體專業分析 Substack)
 - investors.com (IBD 投資者日報)
 - cw.com.tw (天下雜誌)
 - wealth.com.tw (財訊)
