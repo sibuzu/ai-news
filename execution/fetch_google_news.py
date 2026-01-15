@@ -5,14 +5,13 @@ from urllib.parse import quote
 from datetime import datetime
 from email.utils import parsedate_to_datetime
 from bs4 import BeautifulSoup
-from llm_client import LLMClient
-from fetch_common import (
+from execution.llm_client import LLMClient
+from execution.fetch_common import (
     get_db_connection,
     get_url_hash,
     log_error_url,
     load_config,
     load_skip_domains,
-    fetch_html,
     fetch_html,
     decode_google_news_url
 )

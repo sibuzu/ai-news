@@ -2,8 +2,8 @@ import yfinance as yf
 from datetime import datetime
 import json
 from bs4 import BeautifulSoup
-from llm_client import LLMClient
-from fetch_common import (
+from execution.llm_client import LLMClient
+from execution.fetch_common import (
     get_db_connection,
     get_url_hash,
     log_error_url,

@@ -1,49 +1,78 @@
 import logging
+from datetime import datetime
 from apscheduler.schedulers.blocking import BlockingScheduler
-from execution.fetch_yahoo_finance import fetch_news as fetch_yahoo
+from execution.fetch_substack import fetch_substack_feeds
+from execution.fetch_yahoo_finance import fetch_yahoo_news as fetch_yahoo
 from execution.fetch_google_news import fetch_google_news as fetch_google
-
-import json
+from execution.fetch_common import load_config, load_skip_domains
 
 # Configure Logging
-logging.basicConfig(level=logging.INFO)
+logging.basicConfig(
+    level=logging.INFO,
+    format='%(asctime)s - %(levelname)s - %(message)s'
+)
 
-def load_config():
+def job_fetch_all():
+    """
+    Execute all fetchers sequentially:
+    1. Substack (ignore skip domains as per policy)
+    2. Yahoo Finance
+    3. Google News
+    """
+    start_time = datetime.now()
+    logging.info(f"Starting Scheduled Batch Job at {start_time}")
+    
+    # Reload config/lists fresh each time from DB
+    config = load_config()
+    skip_domains = load_skip_domains()
+    
+    # 1. Substack
     try:
-        with open("aiDB_config.json", "r", encoding="utf-8") as f:
-            return json.load(f)
-    except FileNotFoundError:
-        logging.warning("Config file not found. Using defaults.")
-        return {}
+        logging.info(">>> Step 1/3: Fetching Substack...")
+        targets = config.get("substack_targets", [])
+        if targets:
+            fetch_substack_feeds(targets, skip_domains)
+        else:
+            logging.warning("No substack_targets found.")
+    except Exception as e:
+        logging.error(f"Error in Substack Fetcher: {e}")
 
-def job_yahoo():
-    logging.info("Starting Yahoo Finance Fetcher...")
-    config = load_config()
-    targets = config.get("yahoo_targets", ["AAPL", "NVDA", "TSM", "2330.TW", "MSFT", "GOOGL"])
-    fetch_yahoo(targets)
-    logging.info("Yahoo Finance Fetcher Finished.")
+    # 2. Yahoo Finance
+    try:
+        logging.info(">>> Step 2/3: Fetching Yahoo Finance...")
+        targets = config.get("yahoo_targets", [])
+        if targets:
+            fetch_yahoo(targets)
+        else:
+            logging.warning("No yahoo_targets found.")
+    except Exception as e:
+        logging.error(f"Error in Yahoo Fetcher: {e}")
 
-def job_google():
-    logging.info("Starting Google News Fetcher...")
-    config = load_config()
-    keywords = config.get("google_keywords", ["人工智慧", "台積電", "NVIDIA", "加密貨幣", "生成式AI"])
-    fetch_google(keywords)
-    logging.info("Google News Fetcher Finished.")
+    # 3. Google News
+    try:
+        logging.info(">>> Step 3/3: Fetching Google News...")
+        keywords = config.get("google_keywords", [])
+        if keywords:
+            fetch_google(keywords, skip_domains)
+        else:
+            logging.warning("No google_keywords found.")
+    except Exception as e:
+        logging.error(f"Error in Google News Fetcher: {e}")
+
+    end_time = datetime.now()
+    duration = end_time - start_time
+    logging.info(f"Batch Job Finished. Duration: {duration}")
 
 if __name__ == "__main__":
     scheduler = BlockingScheduler()
-    config = load_config()
-    sched_config = config.get("scheduler", {})
     
-    # Parse times from config or default
-    y_time = sched_config.get("yahoo_time", "08:00").split(":")
-    g_time = sched_config.get("google_time", "08:10").split(":")
+    # Schedule: Every 8 hours (00:00, 08:00, 16:00)
+    # Cron format: minute=0, hour='0,8,16'
+    scheduler.add_job(job_fetch_all, 'cron', hour='0,8,16', minute=0)
     
-    scheduler.add_job(job_yahoo, 'cron', hour=int(y_time[0]), minute=int(y_time[1]))
-    scheduler.add_job(job_google, 'cron', hour=int(g_time[0]), minute=int(g_time[1]))
-    
-    print("Scheduler started. Press Ctrl+C to exit.")
-    print(f"Jobs scheduled: Yahoo ({sched_config.get('yahoo_time', '08:00')}), Google ({sched_config.get('google_time', '08:10')})")
+    logging.info("Scheduler started.")
+    logging.info("Jobs scheduled at: 00:00, 08:00, 16:00 daily.")
+    logging.info("Target Sequence: Substack -> Yahoo -> Google")
     
     try:
         scheduler.start()
