@@ -63,3 +63,5 @@
 - weforum.org (世界經濟論壇 - Free)
 - laboremploymentlawblog.com (勞動與就業法律部落格 - Free)
 - microsoft.com (微軟官方資訊 - Free)
+- thequantuminsider.com
+- businesswire.com

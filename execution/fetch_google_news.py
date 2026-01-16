@@ -5,6 +5,12 @@ from urllib.parse import quote
 from datetime import datetime
 from email.utils import parsedate_to_datetime
 from bs4 import BeautifulSoup
+import sys
+import os
+
+# Ensure the project root is in sys.path so 'execution' package can be found
+sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), '..')))
+
 from execution.llm_client import LLMClient
 from execution.fetch_common import (
     get_db_connection,
