@@ -2,7 +2,7 @@ services:
   aidb:
     build:
       context: ../../
-      dockerfile: utils/aidb_docker/Dockerfile
+      dockerfile: docker/aidb_docker/Dockerfile
     container_name: aidb_service
     init: true
     restart: unless-stopped
