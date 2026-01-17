@@ -1,4 +1,5 @@
 import streamlit as st
+from st_copy_to_clipboard import st_copy_to_clipboard
 import sys
 import os
 import pandas as pd
@@ -49,6 +50,19 @@ st.markdown("""
     .news-summary {
         margin-top: 10px;
     }
+    /* Compact buttons */
+    div[data-testid="column"] {
+        margin-bottom: -15px; 
+    }
+    .stDownloadButton, .stCopyButton {
+        margin-bottom: 0px;
+    }
+    /* Hide Streamlit Branding */
+    #MainMenu {visibility: hidden;}
+    footer {visibility: hidden;}
+    .stDeployButton {display:none;}
+    [data-testid="stToolbar"] {visibility: hidden;}
+    [data-testid="stHeader"] {visibility: hidden;}
 </style>
 """, unsafe_allow_html=True)
 
@@ -75,12 +89,9 @@ if query:
         if results:
             st.success(f"Found {len(results)} results")
             
-            # Prepare Markdown content for download/copy
+            # 1. Prepare Markdown content FIRST
             full_markdown = ""
-            
-            # Display Loop
             for i, item in enumerate(results):
-                # Construct Markdown Entry
                 md_entry = f"""
 ## {i+1}. {item['title']}
  + **Date:** {item['date']}
@@ -89,8 +100,26 @@ if query:
  + **URL:** {item['url']}
  + **Summary:** {item['summary']}
 """
-                full_markdown += md_entry + "\n\n"
-                
+                full_markdown += md_entry + "\n"
+
+            # 2. Controls Area (Moved to Top)
+            # Use tighter columns: [Download Button, Copy Button, Spacer]
+            c1, c2, c3 = st.columns([1, 1, 6])
+            
+            with c1:
+                st.download_button(
+                    label="📥 Download",
+                    data=full_markdown,
+                    file_name="search_results.md",
+                    mime="text/markdown"
+                )
+            
+            with c2:
+                # Add some vertical padding/alignment if needed, but normally st_copy matches height
+                st_copy_to_clipboard(full_markdown, "📋 Copy Results")
+
+            # 3. Display Cards
+            for i, item in enumerate(results):
                 # Render UI Card
                 with st.container():
                      st.markdown(f"""
@@ -104,30 +133,17 @@ if query:
                         </div>
                     </div>
                     """, unsafe_allow_html=True)
-
-            # Controls area (Copy/Download/Lines)
-            col1, col2 = st.columns([1, 1])
-            with col1:
-                st.download_button(
-                    label="Download Results (MD)",
-                    data=full_markdown,
-                    file_name="search_results.md",
-                    mime="text/markdown"
-                )
-            
-            # Since implementing a true "Copy to Clipboard" button in Streamlit without custom JS/Component 
-            # is tricky, we provide a code block that allows easy copying.
-            with st.expander("View Raw Markdown (Copy Here)"):
-                # Apply line limit logic to the displayed raw text
-                # We split by newlines and slice
+                
+            st.divider()
+            with st.expander("📋 View Raw"):
+                # Apply line limit logic
                 lines = full_markdown.split('\n')
                 if len(lines) > max_display_lines:
                     displayed_text = "\n".join(lines[:max_display_lines]) + "\n... (Truncated due to line limit) ..."
                 else:
                     displayed_text = full_markdown
-                    
                 st.code(displayed_text, language="markdown")
-                
+
         else:
             st.info("No results found. Try adjusting your query or date range.")
     else:

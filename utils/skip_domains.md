@@ -65,3 +65,4 @@
 - microsoft.com (微軟官方資訊 - Free)
 - thequantuminsider.com
 - businesswire.com
+- cnbc.com

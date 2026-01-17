@@ -31,32 +31,30 @@ class DBClient:
         
         try:
             # Vector search query
-            # We join data and vectors. 
-            # Note: This assumes vectors table assumes 1:1 or N:1 relation and we want the most relevant chunk.
-            # If multiple chunks per doc, we might get duplicates. 
+            # Optimized for 'data' table with integrated 'embedding' column
             sql = """
                 SELECT 
-                    d.title,
-                    d.published_at,
-                    d.keywords,
-                    d.url,
-                    d.source,
-                    d.summary
-                FROM data d
-                JOIN vectors v ON d.id = v.data_id
-                WHERE d.published_at >= %s
-                ORDER BY v.embedding <-> %s::vector
+                    title,
+                    published_at,
+                    keywords,
+                    url,
+                    source,
+                    summary,
+                    1 - (embedding <=> %s::vector) as similarity
+                FROM data
+                WHERE published_at >= %s
+                ORDER BY embedding <=> %s::vector
                 LIMIT %s;
             """
             
-            cursor.execute(sql, (cutoff_date, query_embedding, max_results))
+            cursor.execute(sql, (query_embedding, cutoff_date, query_embedding, max_results))
             results = cursor.fetchall()
             
             news_items = []
             seen_urls = set()
             
             for row in results:
-                title, date, keywords, url, source, summary = row
+                title, date, keywords, url, source, summary, similarity = row
                 
                 # Basic deduplication by URL
                 if url in seen_urls:

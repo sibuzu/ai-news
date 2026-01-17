@@ -2,51 +2,77 @@
 
 **目標 (Goal)**：建立一個基於網頁的互動介面，讓使用者能透過自然語言搜尋已抓取的新聞資料。
 
+**架構 (Architecture)**：
+- **前端 (UI)**：`webclient/app.py` (使用 Streamlit)
+- **後端 (Logic)**：`webclient/backend.py` (負責資料庫連線與搜尋邏輯)
+
 **工具 (Tools)**：
-- Python
-- Streamlit
+- Python, Streamlit, Psycopg2, Pgvector
+- `execution.llm_client` (用於將使用者查詢轉為向量)
 
 **步驟 (Steps)**：
 
 1. **建立目錄**：
-   - 建立 `webclient/` 目錄，在此實作網頁用戶端程式碼。
+   - 建立 `webclient/` 目錄。
 
-2. **介面設計 (UI Design)**：
-   - 畫面風格應類似 Gemini 的簡潔對話框 (如下圖 `fig_1.png` 所示)。
-   - **輸入區塊**：
-     - **對話輸入框 (Chat Input)**：供使用者輸入自然語言問題。
-     - **篩選條件 (Filters)**：
-       - **最近天數 (Days)**：限制搜尋的時間範圍。
-       - **最多筆數 (Max Results)**：限制回傳的結果數量。
-   - ![UI Example](webclient_fig/fig_1.png)
+2. **後端實作 (`webclient/backend.py`)**：
+   - **DB連線**：使用 `psycopg2` 連接 PostgreSQL。
+   - **搜尋核心 (Hybrid Search)**：
+     - **輸入**：使用者查詢 (text), 天數 (days), 筆數 (limit)。
+     - **流程**：
+       1. **Embedding**：呼叫 `LLMClient.embed_text(query)` 將查詢轉為向量 (768維)。
+       2. **SQL 查詢**：結合向量距離排序與時間過濾。
+          ```sql
+          SELECT 
+              title, 
+              published_at, 
+              source, 
+              keywords, 
+              url, 
+              summary,
+              1 - (embedding <=> %s) AS similarity
+          FROM data
+          WHERE published_at >= NOW() - INTERVAL '%s days'
+          ORDER BY embedding <=> %s
+          LIMIT %s;
+          ```
+       3. **回傳**：回傳字典列表 `List[Dict]`，包含前端所需欄位。
 
-3. **查詢功能 (Search Functionality)**：
-   - 支援自然語言查詢，例如：「我要找台積電法說會新聞」。
-   - 程式需根據使用者的問題、設定的天數與筆數，從資料庫中找出最相關的新聞。
-   - (後端應結合 SQL 時間篩選與 Vector 語義搜尋)。
+3. **介面設計 (`webclient/app.py`)**：
+   - **對話框風格**：類似 Gemini/ChatGPT 的簡潔介面。
+   - **側邊欄 (Sidebar)**：
+     - **最近天數 (Days)**：Slider 或 Input (預設 30)。
+     - **最多筆數 (Max Results)**：Input (預設 10)。
+     - **顯示行數限制 (Max Lines)**：Slider (預設 300)，控制 Markdown 顯示長度。
+   - **主區塊**：
+     - **輸入框**：自然語言查詢 (例如：「找台積電法說會新聞」)。
+     - **結果顯示**：
+       - 呈現搜尋到的新聞卡片 (包含標題連結、摘要、關鍵字)。
+       - 提供 **Markdown 原始碼區塊** (方便複製)。
+       - 提供 **下載按鈕** (下載 .md 檔)。
 
-4. **結果呈現 (Result Presentation)**：
-   - 搜尋結果以 Markdown 格式排版列出，格式如下：
-
+4. **結果呈現格式 (Markdown)**：
+   - 按相關性排序呈現：
    ```markdown
-   ## 1. 
-    + Title: 台積電今天法說...
-    + Date: 2026/01/15
-    + Keyword: 台積電, 法說會, nVidia, ...
-    + URL: https://...
-    + Source: yahoo_finance
-    + Summary: 台積電今年創新高，...
-    
-   ## 2.
-    ...
+   ## 1. [標題](URL)
+    + **Date:** YYYY-MM-DD
+    + **Source:** ...
+    + **Keyword:** [k1, k2...]
+    + **Summary:** ...
    ```
 
-5. **互動控制區 (Control Bar)**：
-   - 回覆區上方應有一排功能圖示 (ICONS)，類似 `webclient_fig2.png`。
-   - **功能**：
-     - **複製 (Copy)**：複製回答內容。
-     - **下載 (Download)**：下載回答內容。
-     - **顯示行數控制 (Pagination)**：
-       - 預設顯示 `[300]` 行。
-       - 避免因結果過多導致網頁載入過慢或顯示不全。
-       - 若內容超過限制，應提供「顯示更多」或分頁機制。
+5. **注意事項**：
+   - 確保 `execution` 模組可被匯入 (需設定 `sys.path`)。
+   - 處理資料庫連線錯誤與查無資料的情況。
+   - 向量維度必須與 DB 設定 (768) 一致。
+
+## 啟動方式 (How to Start)
+
+在專案根目錄執行：
+```bash
+# 直接啟動
+streamlit run webclient/app.py
+
+# 或使用 uv (推薦)
+uv run streamlit run webclient/app.py
+```
