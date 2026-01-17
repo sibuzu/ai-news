@@ -106,7 +106,7 @@ if __name__ == "__main__":
         coalesce=True
     )
     logging.info("Scheduler started.")
-    logging.info("Jobs scheduled at: 00:00, 08:00, 16:00 daily.")
+    logging.info("Jobs scheduled at: 00:00, 08:00, 16:00 daily and check every 15 minutes.")
     logging.info("Target Sequence: Substack -> Yahoo -> Google")
     
     try:

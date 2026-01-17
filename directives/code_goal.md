@@ -1,23 +1,33 @@
-# aiDB Project Code
+# aiDB 專案代碼目標
 
-## Based on the 3-Layer Architecture:
+## 基於三層架構 (3-Layer Architecture)：
 
-1. 建立一個資料庫，每天從網路抓相關資料與新聞
-2. 全部資料與MODEL都在LOCAL。
-3. DB 用 PostgreSQL(JSONB) + pgvector
-4. 有 local Windows ollama LLM Model 可以 CALL; model: gemma3:27b-it-qat, 但此程式有可能在 WINDOWS，WSL 或者 (同機器的) DOCKER 上運行，請注意 
-5. 資料來源可能有多種，如 yahoo finance for company news, google global news, 台灣證交所公告與財報，reddit, substack 等，以後可能還會增加。
-6. 不同來源可能用不用的關鍵字，如 yahoo finance 可能用 stock code, google global news 可能用 keyword. 
-7. 不同來源抓取時，可以用不同的 agents 同時抓取，增加效率。
-8. 之後這些資料會用 AI 分析，請規畫好欄位。
-9. 若是 pdf, docx, pptx 等文件，請用將檔案，依時間建目錄，檔名格式 日期_來源_原始標題.副檔名，並用HASH來避免重覆檔案，然後用 LLM model 作 300 字摘要，存入 DB 中。
-10. 資料會每天抓，可能會有重覆抓取，要能去除重覆資料。
-11. 網路資料主要是以投資、科技、AI、加密貨幣為主。
-12. DB 要有向量化，之後可以作語義檢索。
-13. 文件說明以中文為主。
+1. 建立一個資料庫，每日自動從網路抓取相關資料與新聞。
+2. 確保所有資料與模型皆在本地 (Local) 運行。
+3. 資料庫選用 PostgreSQL (支援 JSONB) 搭配 `pgvector` 擴充套件。
+4. 整合本地 Windows Ollama LLM 模型 (Model: `gemma3:27b-it-qat`)。
+   - **注意**：程式可能運行於 Windows、WSL 或 (同一台機器的) Docker 上，需確保連線設定 (如 `host.docker.internal`) 正確。
+5. 支援多種資料來源，包括：
+   - Yahoo Finance (公司新聞)
+   - Google Global News
+   - 台灣證交所公告與財報
+   - Reddit
+   - Substack
+   - (未來保留擴充彈性)
+6. 針對不同來源支援不同的關鍵字策略 (如 Yahoo Finance 使用股票代碼，Google News 使用關鍵字)。
+7. 實作多 Agents 併發抓取以提升效率。
+8. 規劃完善的資料欄位，以利後續 AI 分析。
+9. 針對文件檔 (PDF, DOCX, PPTX)：
+   - 依時間建立目錄存檔 (檔名格式：`日期_來源_原始標題.副檔名`)。
+   - 使用 Hash 機制避免重複檔案。
+   - 使用 LLM 模型生成 300 字摘要並存入 DB。
+10. 資料每日抓取，需實作去重機制 (Deduplication)。
+11. 鎖定主題：投資、科技、AI、加密貨幣。
+12. 實作資料庫向量化 (Vectorization) 以支援語義檢索。
+13. 文件說明須以繁體中文為主。
 
 ----
-## Additional Notes:
+## 額外說明 (Additional Notes)：
 
-1. 增加 tests/ 目錄，下面有 test_db, test_llm, test_google_news, test_yahoo_finance 與其他 agent test cases, 可以快速測試是否正常連線。
-2. keywords, targets 等字串，存在 `utils/aiDB_config.json` (json format)。
+1. 新增 `tests/` 目錄，包含 `test_db`、`test_llm`、`test_google_news`、`test_yahoo_finance` 等測試案例，以快速驗證連線與功能正常。
+2. 關鍵字 (Keywords) 與目標 (Targets) 等設定字串，應儲存於 `utils/aiDB_config.json` (JSON 格式)。

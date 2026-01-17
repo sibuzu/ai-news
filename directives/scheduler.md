@@ -1,22 +1,22 @@
-# Daily Scheduler Directive
+# 每日排程指令 (Daily Scheduler Directive)
 
-**Goal**: Automate the daily execution of data fetching agents.
+**目標 (Goal)**：自動化執行資料抓取 Agents。
 
-**Frequency**: Daily (Configurable in DB Table `config`, keys: `scheduler.yahoo_time`, `scheduler.google_time`).
+**頻率 (Frequency)**：每日執行 (可於資料庫 `config` 表中設定，Key: `scheduler.yahoo_time`, `scheduler.google_time`)。
 
-**Inputs**:
-- DB Table `config` (fallback: `utils/aiDB_config.json`)
+**輸入 (Inputs)**：
+- 資料庫 `config` 表 (備援：`utils/aiDB_config.json`)
 
-**Tools**:
+**工具 (Tools)**：
 - `execution/scheduler.py`
 
-**Process**:
-1. Load configuration from Database (fallback to `utils/aiDB_config.json`).
-2. Initialize `BlockingScheduler` (APScheduler).
-3. Schedule jobs based on configured times:
+**流程 (Process)**：
+1. 從資料庫讀取設定 (若無則使用 `utils/aiDB_config.json`)。
+2. 初始化 `BlockingScheduler` (APScheduler)。
+3. 根據設定的時間排程工作：
     - `fetch_news` (Yahoo Finance)
     - `fetch_google_news` (Google News)
-3. Start scheduler.
+4. 啟動排程器。
 
-**Output**:
-- Logs of job execution.
+**輸出 (Output)**：
+- 工作執行記錄 (Logs)。

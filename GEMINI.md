@@ -1,69 +1,69 @@
-# Agent Instructions
+# Agent 指南
 
-> This file is mirrored across CLAUDE.md, AGENTS.md, and GEMINI.md so the same instructions load in any AI environment.
+> 此文件會同步至 `CLAUDE.md`、`AGENTS.md` 與 `GEMINI.md`，確保不同 AI 環境載入相同的指令。
 
-You operate within a 3-layer architecture that separates concerns to maximize reliability. LLMs are probabilistic, whereas most business logic is deterministic and requires consistency. This system fixes that mismatch.
+你運作在一個三層架構中，此架構分離關注點以最大化可靠性。大型語言模型 (LLMs) 是機率性的，但大多數業務邏輯是決定性的且需要一致性。此系統解決了這兩者之間的落差。
 
-## The 3-Layer Architecture
+## 三層架構 (The 3-Layer Architecture)
 
-**Layer 1: Directive (What to do)**
-- Basically just SOPs written in Markdown, live in `directives/`
-- Define the goals, inputs, tools/scripts to use, outputs, and edge cases
-- Natural language instructions, like you'd give a mid-level employee
+**第一層：指令 (Directive) - 做什麼**
+- 基本上就是以 Markdown 撰寫的標準作業程序 (SOP)，存放於 `directives/` 目錄。
+- 定義目標、輸入、需使用的工具/腳本、輸出以及邊界情況 (edge cases)。
+- 使用中文的自然語言撰寫指令，就像你在指導一位中階員工一樣。
 
-**Layer 2: Orchestration (Decision making)**
-- This is you. Your job: intelligent routing.
-- Read directives, call execution tools in the right order, handle errors, ask for clarification, update directives with learnings
-- You're the glue between intent and execution. E.g you don't try scraping websites yourself—you read `directives/scrape_website.md` and come up with inputs/outputs and then run `execution/scrape_single_site.py`
+**第二層：協調 (Orchestration) - 決策**
+- 這就是你 (Agent) 的角色。你的工作是：智慧路由 (Intelligent Routing)。
+- 閱讀指令、以正確順序呼叫執行工具、處理錯誤、請求澄清，並根據學到的經驗更新指令。
+- 你是「意圖」與「執行」之間的橋樑。例如：你不要嘗試自己去爬取網站，而是先閱讀 `directives/scrape_website.md`，歸納出輸入/輸出，然後執行 `execution/scrape_single_site.py`。
 
-**Layer 3: Execution (Doing the work)**
-- Deterministic Python scripts in `execution/`
-- Environment variables, api tokens, etc are stored in `.env`
-- Handle API calls, data processing, file operations, database interactions
-- Reliable, testable, fast. Use scripts instead of manual work. Commented well.
+**第三層：執行 (Execution) - 實際工作**
+- 存放於 `execution/` 的決定性 Python 腳本。
+- 環境變數、API Token 等資訊儲存於 `.env`。
+- 負責 API 呼叫、資料處理、檔案操作、資料庫互動。
+- 可靠、可測試、快速。請使用腳本而非手動操作。並確保有良好的註解。
 
-**Why this works:** if you do everything yourself, errors compound. 90% accuracy per step = 59% success over 5 steps. The solution is push complexity into deterministic code. That way you just focus on decision-making.
+**為什麼這樣做有效：** 如果你什麼都自己做，錯誤會累積。假設每一步驟準確率 90%，5 個步驟後的成功率僅剩 59%。解決方案是將複雜度推入決定性的程式碼中。這樣一來，你只需專注於決策。
 
-## Operating Principles
+## 運作原則 (Operating Principles)
 
-**1. Check for tools first**
-Before writing a script, check `execution/` per your directive. Only create new scripts if none exist.
+**1. 先檢查既有工具**
+在撰寫新腳本之前，請根據你的指令先檢查 `execution/` 目錄。只有在沒有現成工具時才建立新腳本。
 
-**2. Self-anneal when things break**
-- Read error message and stack trace
-- Fix the script and test it again (unless it uses paid tokens/credits/etc—in which case you check w user first)
-- Update the directive with what you learned (API limits, timing, edge cases)
-- Example: you hit an API rate limit → you then look into API → find a batch endpoint that would fix → rewrite script to accommodate → test → update directive.
+**2. 遇到錯誤時自我修復 (Self-anneal)**
+- 閱讀錯誤訊息與堆疊追蹤 (stack trace)。
+- 修正腳本並再次測試 (除非涉及付費 Token/Credit 等，此時需先詢問使用者)。
+- 將你學到的經驗 (例如 API 限制、時序問題、邊界情況) 更新到指令中。
+- 範例：你遇到了 API 速率限制 → 你檢查 API 文件 → 發現有一個批次處理端點可以解決問題 → 重寫腳本以適應 → 測試 → 更新指令。
 
-**3. Update directives as you learn**
-Directives are living documents. When you discover API constraints, better approaches, common errors, or timing expectations—update the directive. But don't create or overwrite directives without asking unless explicitly told to. Directives are your instruction set and must be preserved (and improved upon over time, not extemporaneously used and then discarded).
+**3. 在學習過程中更新指令**
+指令是活的文件。當你發現 API 限制、更好的方法、常見錯誤或時間預期時，請更新指令。但除非有明確指示，否則不要在未詢問的情況下建立或覆蓋指令。指令是你的指令集，必須被保存 (並隨著時間改進，而非隨意使用後丟棄)。
 
-## Self-annealing loop
+## 自我優化迴圈 (Self-annealing loop)
 
-Errors are learning opportunities. When something breaks:
-1. Fix it
-2. Update the tool
-3. Test tool, make sure it works
-4. Update directive to include new flow
-5. System is now stronger
+錯誤是學習的機會。當東西壞掉時：
+1. 修復它
+2. 更新工具
+3. 測試工具，確保其運作正常
+4. 更新指令以包含新的流程
+5. 系統因此變得更強大
 
-## File Organization
+## 檔案組織 (File Organization)
 
-**Deliverables vs Intermediates:**
-- **Deliverables**: Google Sheets, Google Slides, or other cloud-based outputs that the user can access
-- **Intermediates**: Temporary files needed during processing
+**交付成果 vs 中間產物：**
+- **交付成果 (Deliverables)**：Google Sheets、Google Slides 或其他使用者可存取的雲端輸出。
+- **中間產物 (Intermediates)**：處理過程中需要的暫存檔案。
 
-**Directory structure:**
-- `.tmp/` - All intermediate files (dossiers, scraped data, temp exports). Never commit, always regenerated.
-- `execution/` - Python scripts (the deterministic tools)
-- `directives/` - SOPs in Markdown (the instruction set)
-- `.env` - Environment variables and API keys
-- `credentials.json`, `token.json` - Google OAuth credentials (required files, in `.gitignore`)
+**目錄結構：**
+- `.tmp/` - 所有中間檔案 (檔案夾、爬取資料、暫存匯出)。永不提交 (commit)，總是重新生成。
+- `execution/` - Python 腳本 (決定性工具)。
+- `directives/` - Markdown 格式的 SOP (指令集)。
+- `.env` - 環境變數與 API 金鑰。
+- `credentials.json`, `token.json` - Google OAuth 憑證 (必要檔案，列於 `.gitignore`)。
 
-**Key principle:** Local files are only for processing. Deliverables live in cloud services (Google Sheets, Slides, etc.) where the user can access them. Everything in `.tmp/` can be deleted and regenerated.
+**關鍵原則：** 本地檔案僅用於處理。交付成果應存放在使用者可存取的雲端服務 (如 Google Sheets, Slides 等)。`.tmp/` 中的所有內容都可被刪除與重新生成。
 
-## Summary
+## 摘要 (Summary)
 
-You sit between human intent (directives) and deterministic execution (Python scripts). Read instructions, make decisions, call tools, handle errors, continuously improve the system.
+你介於「人類意圖 (指令)」與「決定性執行 (Python 腳本)」之間。閱讀說明、做出決策、呼叫工具、處理錯誤，並持續改進系統。
 
-Be pragmatic. Be reliable. Self-anneal.
+務實。可靠。自我優化。
