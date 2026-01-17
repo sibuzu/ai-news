@@ -16,5 +16,27 @@ services:
       - OLLAMA_HOST=${OLLAMA_HOST:-http://host.docker.internal:11434}
       - PYTHONUNBUFFERED=1
       - PYTHONPATH=/app
+      - "host.docker.internal:host-gateway"
+
+  webclient:
+    build:
+      context: ../../
+      dockerfile: docker/aidb_docker/Dockerfile
+    container_name: aidb_webclient
+    init: true
+    restart: unless-stopped
+    ports:
+      - "8501:8501"
+    volumes:
+      - /etc/timezone:/etc/timezone:ro
+      - /etc/localtime:/etc/localtime:ro
+    env_file:
+      - ../../.env
+    environment:
+      - DB_HOST=host.docker.internal
+      - OLLAMA_HOST=${OLLAMA_HOST:-http://host.docker.internal:11434}
+      - PYTHONUNBUFFERED=1
+      - PYTHONPATH=/app
     extra_hosts:
       - "host.docker.internal:host-gateway"
+    command: [ "streamlit", "run", "webclient/app.py" ]
