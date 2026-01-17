@@ -4,7 +4,7 @@ import os
 import logging
 import requests
 import json
-import time
+from time import sleep
 import sys
 from bs4 import BeautifulSoup
 from dotenv import load_dotenv
@@ -50,7 +50,7 @@ def generate_embedding(text, model="embeddinggemma:300m"):
 
 
 
-def backfill_embeddings(batch_size=10): # Reduce batch size as fetching takes time
+def backfill_embeddings(batch_size=50): # Reduce batch size as fetching takes time
     conn = get_db_connection()
     if not conn:
         return
@@ -118,6 +118,9 @@ def backfill_embeddings(batch_size=10): # Reduce batch size as fetching takes ti
     finally:
         if conn:
             conn.close()
+        
+        # sleep for 1 seconds
+        sleep(1)
 
 if __name__ == "__main__":
     backfill_embeddings()
