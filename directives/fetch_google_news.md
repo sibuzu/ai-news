@@ -3,7 +3,7 @@
 **目標 (Goal)**：從 Google News (RSS) 抓取特定關鍵字的全球新聞。
 
 **輸入 (Inputs)**：
-- 設定：資料庫 `config` 表 (備援：`utils/aiDB_config.json`)。
+- 設定：資料庫 `config` 表 (備援：`utils/ai-news_config.json`)。
 - 略過網域：資料庫 `domains` 表 (備援：`utils/skip_domains.md`)。
 - 地區/語言設定 (預設：TW/zh-Hant)。
 
@@ -11,7 +11,7 @@
 - `execution/fetch_google_news.py`
 
 **流程 (Process)**：
-1. 從資料庫讀取設定 (若無則使用 `utils/aiDB_config.json`)。
+1. 從資料庫讀取設定 (若無則使用 `utils/ai-news_config.json`)。
 2. 從資料庫讀取略過網域清單 (若無則使用 `utils/skip_domains.md`)。
 3. 取得目標關鍵字。
 4. 針對每個搜尋關鍵字 (search_keyword)：

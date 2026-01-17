@@ -9,7 +9,7 @@ sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), '..')))
 
 from webclient.backend import DBClient
 
-st.set_page_config(layout="wide", page_title="AiDB Web Client")
+st.set_page_config(layout="wide", page_title="AI News Web Client")
 
 # Initialize Session State
 if 'db_client' not in st.session_state:
@@ -77,7 +77,7 @@ with st.sidebar:
                                   help="一次回答最多只列出多少行，避免太多筆數網頁顯示不下。")
 
 # Main Content
-st.markdown('<div class="main-header">AiDB News Search</div>', unsafe_allow_html=True)
+st.markdown('<div class="main-header">AI News Search</div>', unsafe_allow_html=True)
 
 query = st.text_input("請輸入查詢 (自然語言)", placeholder="例如：我要找台積電法說會新聞")
 

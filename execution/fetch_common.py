@@ -14,7 +14,7 @@ import googlenewsdecoder
 load_dotenv()
 
 # DB Config
-DB_NAME = os.getenv("DB_NAME", "aidb")
+DB_NAME = os.getenv("DB_NAME", "ai_news")
 DB_USER = os.getenv("DB_USER", "postgres")
 DB_PASSWORD = os.getenv("DB_PASSWORD", "password")
 DB_HOST = os.getenv("DB_HOST", "localhost")
@@ -45,7 +45,7 @@ def log_error_url(url, reason):
     except Exception as e:
         print(f"Error logging failed URL: {e}")
 
-def load_config(filepath="utils/aiDB_config.json"):
+def load_config(filepath="utils/ai_news_config.json"):
     """Load configuration from DB, fallback to JSON file."""
     try:
         conn = get_db_connection()

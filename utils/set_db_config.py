@@ -34,7 +34,7 @@ def get_db_connection():
         pass
 
     return psycopg2.connect(
-        dbname=os.getenv("DB_NAME", "aidb"),
+        dbname=os.getenv("DB_NAME", "ai_news"),
         user=os.getenv("DB_USER", "postgres"),
         password=os.getenv("DB_PASSWORD", "password"),
         host=os.getenv("DB_HOST", "localhost"),
@@ -108,7 +108,7 @@ def main():
         
         # 2. Process Config (aiDB_config.json)
         print("\nProcessing aiDB_config.json...")
-        config_data = load_json_file("utils/aiDB_config.json")
+        config_data = load_json_file("utils/ai_news_config.json")
         if config_data:
             # Flatten or store as single blob? 
             # Plan says: key/value. Let's store top-level keys as separate rows

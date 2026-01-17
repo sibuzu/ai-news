@@ -1,9 +1,9 @@
 services:
-  aidb:
+  ai-news:
     build:
       context: ../../
-      dockerfile: docker/aidb_docker/Dockerfile
-    container_name: aidb_service
+      dockerfile: docker/ai-news/Dockerfile
+    container_name: ai-news
     init: true
     restart: unless-stopped
     volumes:
@@ -12,17 +12,18 @@ services:
     env_file:
       - ../../.env
     environment:
-      - DB_HOST=host.docker.internal
-      - OLLAMA_HOST=${OLLAMA_HOST:-http://host.docker.internal:11434}
+      - DB_HOST=ai-news-postgres
+      - OLLAMA_HOST=http://ollama:11434
       - PYTHONUNBUFFERED=1
       - PYTHONPATH=/app
-      - "host.docker.internal:host-gateway"
+    networks:
+      - sibuzu-net
 
   webclient:
     build:
       context: ../../
-      dockerfile: docker/aidb_docker/Dockerfile
-    container_name: aidb_webclient
+      dockerfile: docker/ai-news/Dockerfile
+    container_name: ai-news-webclient
     init: true
     restart: unless-stopped
     ports:
@@ -33,10 +34,14 @@ services:
     env_file:
       - ../../.env
     environment:
-      - DB_HOST=host.docker.internal
-      - OLLAMA_HOST=${OLLAMA_HOST:-http://host.docker.internal:11434}
+      - DB_HOST=ai-news-postgres
+      - OLLAMA_HOST=http://ollama:11434
       - PYTHONUNBUFFERED=1
       - PYTHONPATH=/app
-    extra_hosts:
-      - "host.docker.internal:host-gateway"
     command: [ "streamlit", "run", "webclient/app.py" ]
+    networks:
+      - sibuzu-net
+
+networks:
+  sibuzu-net:
+    external: true

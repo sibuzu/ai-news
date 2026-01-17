@@ -1,4 +1,4 @@
-# aiDB 專案代碼目標
+# ai-news 專案代碼目標
 
 ## 基於三層架構 (3-Layer Architecture)：
 
@@ -30,4 +30,4 @@
 ## 額外說明 (Additional Notes)：
 
 1. 新增 `tests/` 目錄，包含 `test_db`、`test_llm`、`test_google_news`、`test_yahoo_finance` 等測試案例，以快速驗證連線與功能正常。
-2. 關鍵字 (Keywords) 與目標 (Targets) 等設定字串，應儲存於 `utils/aiDB_config.json` (JSON 格式)。
+2. 關鍵字 (Keywords) 與目標 (Targets) 等設定字串，應儲存於 `utils/ai-news_config.json` (JSON 格式)。

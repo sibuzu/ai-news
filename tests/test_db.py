@@ -11,7 +11,7 @@ load_dotenv()
 
 class TestDatabase(unittest.TestCase):
     def setUp(self):
-        self.db_name = os.getenv("DB_NAME", "aidb")
+        self.db_name = os.getenv("DB_NAME", "ai_news")
         self.db_user = os.getenv("DB_USER", "postgres")
         self.db_password = os.getenv("DB_PASSWORD", "password")
         self.db_host = os.getenv("DB_HOST", "localhost")

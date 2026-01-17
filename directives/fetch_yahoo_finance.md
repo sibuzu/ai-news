@@ -3,7 +3,7 @@
 **目標 (Goal)**：從 Yahoo Finance 抓取指定股票代碼 (Stock Symbols) 的公司新聞。
 
 **輸入 (Inputs)**：
-- 設定：資料庫 `config` 表 (備援：`utils/aiDB_config.json`)。
+- 設定：資料庫 `config` 表 (備援：`utils/ai-news_config.json`)。
 - 略過網域：資料庫 `domains` 表 (備援：`utils/skip_domains.md`)。
 - 資料庫連線 (檢查重複與儲存結果)。
 
@@ -11,7 +11,7 @@
 - `execution/fetch_yahoo_finance.py`
 
 **流程 (Process)**：
-1. 從資料庫讀取設定 (若無則使用 `utils/aiDB_config.json`)。
+1. 從資料庫讀取設定 (若無則使用 `utils/ai-news_config.json`)。
 2. 取得目標股票代碼 (Stock Symbols)。
 3. 針對每個代碼 (Symbol)：
     a. 使用 `yfinance` Ticker news 功能。

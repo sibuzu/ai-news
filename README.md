@@ -1,6 +1,6 @@
-# aiDB - AI 驅動的自動化資料庫系統
+# AI News - AI 驅動的自動化資料庫系統
 
-aiDB 是一個基於 3-Layer Architecture 的自動化資料收集與分析系統。它整合了 PostgreSQL (pgvector) 與本地 Ollama LLM，能夠自動從多個來源 (Yahoo Finance, Google News) 抓取資料，並進行摘要與向量化儲存，以供後續語義檢索使用。
+AI News 是一個基於 3-Layer Architecture 的自動化資料收集與分析系統。它整合了 PostgreSQL (pgvector) 與本地 Ollama LLM，能夠自動從多個來源 (Yahoo Finance, Google News) 抓取資料，並進行摘要與向量化儲存，以供後續語義檢索使用。
 
 ## 功能特色
 - **自動化資料抓取**：支援 Yahoo Finance 個股新聞與 Google News 關鍵字新聞。
@@ -27,7 +27,7 @@ aiDB 是一個基於 3-Layer Architecture 的自動化資料收集與分析系�
    ```bash
    # 請確保已安裝 Docker Desktop (Windows) 並開啟 WSL 整合
    # 注意：需加上 --env-file .env 以確保正確讀取密碼設定
-   docker-compose -f utils/postgresql/docker-compose.yml --env-file .env up -d
+   docker-compose -f docker/postgresql/docker-compose.yml --env-file .env up -d
    ```
    這會啟動：
    - **PostgreSQL**: Port 5432 (包含 `pgvector`)
@@ -63,7 +63,7 @@ python execution/scheduler.py
 ```
 
 ### 4. WSL 連線設定 (如適用)
-若您在 Windows 上運行 Ollama，但在 WSL 中運行 aiDB，需進行以下設定讓 WSL 能連線到 Windows 的 Ollama：
+若您在 Windows 上運行 Ollama，但在 WSL 中運行 AI News，需進行以下設定讓 WSL 能連線到 Windows 的 Ollama：
 
 1. **Windows 端設定 Environment Variable**:
    - 設定系統環境變數 `OLLAMA_HOST` 為 `0.0.0.0`。

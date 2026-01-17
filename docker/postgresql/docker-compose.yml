@@ -3,25 +3,34 @@ version: '3.8'
 services:
   db:
     image: ankane/pgvector:latest
-    container_name: aidb_postgres
+    container_name: ai-news-postgres
     restart: always
     environment:
-      POSTGRES_DB: ${DB_NAME:-aidb}
+      POSTGRES_DB: ${DB_NAME:-ai_news}
       POSTGRES_USER: ${DB_USER:-postgres}
       POSTGRES_PASSWORD: ${DB_PASSWORD:-password}
     ports:
       - "5432:5432"
     volumes:
       - postgres_data:/var/lib/postgresql/data
+    networks:
+      - sibuzu-net
 
   adminer:
     image: adminer:4
-    container_name: aidb_adminer
+    container_name: ai-news-adminer
     restart: always
     ports:
       - "8080:8080"
     depends_on:
       - db
+    networks:
+      - sibuzu-net
 
 volumes:
   postgres_data:
+
+
+networks:
+  sibuzu-net:
+    external: true

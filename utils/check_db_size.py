@@ -7,7 +7,7 @@ load_dotenv()
 def get_size():
     try:
         conn = psycopg2.connect(
-            dbname=os.getenv("DB_NAME", "aidb"),
+            dbname=os.getenv("DB_NAME", "ai_news"),
             user=os.getenv("DB_USER", "postgres"),
             password=os.getenv("DB_PASSWORD", "password"),
             host=os.getenv("DB_HOST", "localhost"),

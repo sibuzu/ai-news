@@ -5,7 +5,7 @@ import json
 
 load_dotenv()
 
-DB_NAME = os.getenv("DB_NAME", "aidb")
+DB_NAME = os.getenv("DB_NAME", "ai_news")
 DB_USER = os.getenv("DB_USER", "postgres")
 DB_PASSWORD = os.getenv("DB_PASSWORD", "password")
 DB_HOST = os.getenv("DB_HOST", "localhost")

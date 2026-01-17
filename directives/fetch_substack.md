@@ -3,7 +3,7 @@
 **目標 (Goal)**：從指定的 Substack 電子報抓取最新文章，使用 LLM 生成摘要，並寫入資料庫。
 
 ## 1. 輸入 (Inputs)
-- **設定 (Config)**：資料庫 `config` 表 (備援：`utils/aiDB_config.json`)，包含 `substack_targets` 清單。
+- **設定 (Config)**：資料庫 `config` 表 (備援：`utils/ai-news_config.json`)，包含 `substack_targets` 清單。
   - 格式：Substack URL 或 ID 列表 (例如：`["https://newsletter.pragmaticengineer.com", "blog.cryptostars.is"]`)。
   - 腳本應自動在這些 URL 後附加 `/feed` 以獲取 RSS 來源。
 
@@ -15,7 +15,7 @@
 - `psycopg2`：將資料寫入 PostgreSQL (`data` 表)。
 
 ## 3. 流程 (Process Flow)
-1. **載入設定**：從資料庫讀取 `substack_targets` (備援：`utils/aiDB_config.json`)。
+1. **載入設定**：從資料庫讀取 `substack_targets` (備援：`utils/ai-news_config.json`)。
 2. **迭代目標 (Iterate Targets)**：
    - 建構 RSS URL：`target_url + "/feed"`。
    - 使用 `feedparser` 解析摘要。
