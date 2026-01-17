@@ -215,6 +215,10 @@ def fetch_google_news(keywords, skip_domains=None):
                     summary_text = summary_data.get("summary", "")
                     keywords_list = summary_data.get("keywords", [])
                     
+                    # Generate Embedding
+                    print("      Generating embedding...")
+                    embedding_vector = llm.embed_text(f"Title: {title}\nContent: {content}", model="embeddinggemma:300m")
+
                     print(f"      Summary: n={len(summary_text)} {summary_text}")
                     # print(f"      Keywords: {keywords_list}")
                     
@@ -227,8 +231,8 @@ def fetch_google_news(keywords, skip_domains=None):
                     metadata = {}
                     
                     cursor.execute("""
-                        INSERT INTO data (source, title, keywords, summary, url, hash, metadata, published_at)
-                        VALUES (%s, %s, %s, %s, %s, %s, %s, %s)
+                        INSERT INTO data (source, title, keywords, summary, url, hash, metadata, published_at, embedding)
+                        VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s)
                     """, (
                         "google_news",
                         title,
@@ -237,7 +241,8 @@ def fetch_google_news(keywords, skip_domains=None):
                         final_link,
                         url_hash,
                         json.dumps(metadata),
-                        published_at
+                        published_at,
+                        embedding_vector
                     ))
                     print(f"      Saved to DB.")
                 except Exception as e:

@@ -24,7 +24,11 @@
 - **模型**：`embeddinggemma:300m` (Local Ollama)。
 - **維度**：**768** (EmbeddingGemma 2B/Content-based models 通常為 768，需確認實際輸出)。
 - **距離度量**：`vector_cosine_ops` (Cosine Similarity) 或 `vector_l2_ops` (Euclidean)。
-- **前置需求**：需安裝 `pgvector` 擴充套件。
+- **工具庫 centralization**：
+  - Embedding 與 Summary 邏輯統一封裝於 `execution/llm_client.py`。
+  - 長文本處理採用 **Recursive Chunking with Overlap** 機制 (類似 llm_long)。
+  - 網頁內容抓取統一使用 `execution/fetch_common.py` 中的 `fetch_html`。
+
 - **實作指令**：
   ```sql
   -- 啟用 pgvector
@@ -41,16 +45,31 @@
 
 ### Step 1: 資料庫 Schema 更新
 - 修改 `set_db_config.py` 或透過 Migration Script，確保 `data` 表包含 `embedding` 欄位 (dim=768)。
-- 確保 PostgreSQL 容器已安裝 `pgvector` (目前的 `ankane/pgvector:latest` 映像檔已包含)。
+- 確保 PostgreSQL 容器已安裝 `pgvector`。
 
-### Step 2: Embedding 生成服務
-- 建立一個新的 Execution Tool (例如 `execution/generate_embeddings.py`)。
-- **輸入**：讀取 `data` 表中 `embedding` 為 NULL 的資料。
-- **處理**：
-  1. 將 `title` + `summary` 組合文本。
-  2. 呼叫 `Ollama` 的 Embedding API (模型: `embeddinggemma:300m`) 生成向量。
-- **輸出**：將生成的向量寫回資料庫的 `embedding` 欄位。
-- **排程**：整合至 `scheduler.py`，在爬蟲完成後執行，或獨立週期執行。
+### Step 2: 程式碼重構與集中化 (Refactoring)
+- **LLM Client (`execution/llm_client.py`)**:
+    - 集中管理 `embed_text` (生成向量) 與 `generate_summary` (生成摘要)。
+    - 實作 **Recursive Chunking with Overlap**：當文本超過 context window 時，自動切分並使用 Map-Reduce 策略。
+    - 支援 `embeddinggemma:300m` 作為預設 Embedding 模型。
+- **Fetch Common (`execution/fetch_common.py`)**:
+    - 提供 `fetch_html(url)`：統一的網頁抓取入口。
+    - 提供 **Vector / Embedding Helpers** (`extract_text_from_html`, `compute_embedding_for_content`) 供所有模組共用。
+
+### Step 3: Embedding 生成服務 (Generate/Backfill)
+- **即時生成 (Real-time)**：
+  - 各大爬蟲 (`fetch_yahoo_finance.py`, `fetch_google_news.py`, `fetch_substack.py`) 已整合 `LLMClient`。
+  - 在生成摘要後，自動將 `Title + Summary` 進行 Embedding 並寫入 `data` 表。
+- **回填 (Backfill / `execution/generate_embeddings.py`)**：
+  - 用於處理舊資料。
+  - **輸入**：讀取 `data` 表中 `embedding` 為 NULL 且 **非付費牆 (paywalled IS FALSE)** 的資料 Summary 不為空。
+  - **處理**：
+    1. 組合 `Title + Summary`。
+    2. 呼叫 `LLMClient.embed_text()` 生成向量並寫回。
+
+### Step 4: 查詢優化
+- 在 `webclient/backend.py` 的搜尋邏輯中，結合 SQL 過濾與向量搜尋。
+- 使用 `1 - (embedding <=> query_vector)` 計算相似度。
 
 ### Step 3: 查詢優化
 - 在 `webclient/backend.py` 的搜尋邏輯中，結合 SQL 過濾與向量搜尋。

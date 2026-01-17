@@ -19,7 +19,7 @@ class LLMClient:
         self.chunk_size = 12000 
 
     def _chunk_text(self, text, size):
-        """Simple chunking by character count."""
+        """Simple chunking by character count (Legacy)."""
         return [text[i:i+size] for i in range(0, len(text), size)]
 
     def generate_summary(self, text, model="gemma3:27b-it-qat", format=None, summary_instruction=None):
@@ -33,14 +33,18 @@ class LLMClient:
         # Recursive check/Map-Reduce
         if len(text) > self.chunk_size:
             print(f"Text too long ({len(text)} chars), applying Map-Reduce...")
-            chunks = self._chunk_text(text, self.chunk_size)
+            
+            # Use new recursive chunking with overlap (e.g. 100 chars overlap)
+            # chunk_size is self.chunk_size
+            chunks = self._recursive_chunk_text(text, self.chunk_size, overlap=200)
+            
             chunk_summaries = []
             
             for i, chunk in enumerate(chunks):
                 print(f"  Processing chunk {i+1}/{len(chunks)}...")
-                # Summarize the chunk (Map) - Ignore formatting for intermediate chunks, we want text.
+                # Summarize the chunk (Map)
                 summary = self._call_generate(chunk, model, is_partial=True)
-                if isinstance(summary, dict): # Should not happen if format=None, but safety check
+                if isinstance(summary, dict): 
                     summary = summary.get("summary", "")
                 if summary:
                     chunk_summaries.append(summary)
@@ -48,7 +52,7 @@ class LLMClient:
             # Combine summaries
             combined_text = "\n\n".join(chunk_summaries)
             print("  Reducing combined summaries...")
-            # Final summary (Reduce) - Recurse with original format requirements
+            # Final summary (Reduce)
             return self.generate_summary(combined_text, model, format=format, summary_instruction=summary_instruction)
         else:
             # Direct summary
@@ -58,14 +62,12 @@ class LLMClient:
         """Internal method to call Ollama content generation."""
         url = f"{self.base_url}/generate"
         
-        # Default instruction
         length_desc = summary_instruction or "約 300 字"
 
         if is_partial:
             prompt = f"請將以下片段內容摘要重點，保留關鍵數據與資訊：\n\n{text}"
         else:
             if format == "json":
-                # Prompt tuning for JSON
                 prompt = f"""請閱讀以下內容，並回傳一個 JSON 物件，格式如下。 **YOU MUST STRICTLY FOLLOW THE FORMAT**：
 {{
     "summary": "{length_desc}的繁體中文摘要",
@@ -98,25 +100,19 @@ class LLMClient:
             if format == "json":
                 try:
                     data = json.loads(response_text)
-                    
-                    # Normalization logic
                     summary_text = ""
                     for key in ["summary", "answer", "output", "response"]:
                         if val := data.get(key):
                             summary_text = val
                             break
-                    
-                    # Ensure keywords exist
                     keywords = data.get("keywords", [])
-                    
                     return {
                         "summary": summary_text,
                         "keywords": keywords,
-                        "raw_json": data # Backup
+                        "raw_json": data
                     }
                 except json.JSONDecodeError:
                     print(f"Error decoding JSON from LLM: {response_text}...")
-                    # Return empty structure or handle error
                     return {"summary": "", "keywords": []}
             else:
                 return response_text
@@ -125,24 +121,64 @@ class LLMClient:
             print(f"Error calling Ollama generate: {e}")
             return None
 
-    def embed_text(self, text, model="nomic-embed-text"):
+    def _recursive_chunk_text(self, text, chunk_size, overlap):
+        """
+        Recursive chunking with overlap. 
+        Tries to split by separators: \n\n, \n, 。(period), ，(comma), space, or just char.
+        Simplified to 'Sliding Window' for reliability in this implementation.
+        """
+        text_len = len(text)
+        if text_len <= chunk_size:
+            return [text]
+        
+        chunks = []
+        start = 0
+        while start < text_len:
+            end = min(start + chunk_size, text_len)
+            
+            # If we are not at end, try to find a natural break point (newline/period) within the last 10% of the window
+            if end < text_len:
+                lookback = int(chunk_size * 0.1)
+                found_break = False
+                for sep in ["\n", "。", "，"]:
+                    r_index = text.rfind(sep, start, end)
+                    if r_index != -1 and r_index > (end - lookback):
+                        end = r_index + 1 # Include the separator
+                        found_break = True
+                        break
+                if not found_break:
+                    pass # Force cut
+            
+            chunks.append(text[start:end])
+            
+            # Advance start, backing up by overlap
+            start = end - overlap
+            if start >= end: # Prevent infinite loop
+                start = end
+        
+        return chunks
+
+    def embed_text(self, text, model="embeddinggemma:300m"):
         """
         Generate embeddings for the given text.
         """
         url = f"{self.base_url}/embeddings"
         
-        payload = {
-            "model": model,
-            "prompt": text
-        }
-        
-        try:
-            response = requests.post(url, json=payload)
-            response.raise_for_status()
-            return response.json().get("embedding", [])
-        except requests.exceptions.RequestException as e:
-            print(f"Error calling Ollama embeddings: {e}")
-            return None
+        # Retry logic
+        for attempt in range(3):
+            try:
+                payload = {
+                    "model": model,
+                    "prompt": text
+                }
+                response = requests.post(url, json=payload, timeout=30)
+                response.raise_for_status()
+                return response.json().get("embedding", [])
+            except requests.exceptions.RequestException as e:
+                print(f"Error calling Ollama embeddings (Attempt {attempt+1}): {e}")
+                if attempt == 2:
+                    return None
+        return None
 
 if __name__ == "__main__":
     # Basic test

@@ -168,9 +168,9 @@ def fetch_yahoo_news(tickers, skip_domains=None):
                     summary_text = summary_data.get("summary", "")
                     keywords = summary_data.get("keywords", [])
                     
-                    
-                    # Extract published_at (Moved up)
-
+                    # Generate Embedding
+                    print("  Generating embedding...")
+                    embedding_vector = llm.embed_text(f"Title: {title}\nContent: {content}", model="embeddinggemma:300m")
 
                     print(f"  URL: {link}")
                     print(f"  Summary: n={len(summary_text)} {summary_text}")
@@ -187,8 +187,8 @@ def fetch_yahoo_news(tickers, skip_domains=None):
                     if "link" in metadata: del metadata["link"] # Remove redundant link
                     
                     cursor.execute("""
-                        INSERT INTO data (source, title, keywords, summary, url, hash, metadata, published_at)
-                        VALUES (%s, %s, %s, %s, %s, %s, %s, %s)
+                        INSERT INTO data (source, title, keywords, summary, url, hash, metadata, published_at, embedding)
+                        VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s)
                     """, (
                         "yahoo_finance",
                         title,
@@ -197,7 +197,8 @@ def fetch_yahoo_news(tickers, skip_domains=None):
                         link,
                         url_hash,
                         json.dumps(metadata),
-                        published_at
+                        published_at,
+                        embedding_vector
                     ))
                     print(f"  Saved to DB.")
                 except Exception as e:

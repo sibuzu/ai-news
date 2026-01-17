@@ -323,3 +323,70 @@ def resolve_redirect_safe(google_url):
     except Exception as e:
         print(f"    Error resolving redirect for {google_url}: {e}")
         return None
+
+# --- Vector / Embedding Helpers ---
+
+try:
+    from bs4 import BeautifulSoup
+except ImportError:
+    BeautifulSoup = None
+
+try:
+    from .llm_client import LLMClient
+except ImportError:
+    try:
+        from execution.llm_client import LLMClient
+    except ImportError:
+        LLMClient = None
+
+_global_llm_client = None
+
+def get_llm_client():
+    global _global_llm_client
+    if _global_llm_client is None and LLMClient:
+        _global_llm_client = LLMClient()
+    return _global_llm_client
+
+def extract_text_from_html(html_content):
+    """
+    Extract visible text from HTML content.
+    """
+    if not html_content or not BeautifulSoup:
+        return ""
+    try:
+        soup = BeautifulSoup(html_content, 'html.parser')
+        # Remove script and style elements
+        for script in soup(["script", "style"]):
+            script.decompose()
+        text = soup.get_text(separator=' ', strip=True)
+        return text
+    except Exception as e:
+        print(f"Error parsing HTML: {e}")
+        return ""
+
+def compute_embedding_for_content(url, title, summary, paywalled=False):
+    """
+    Fetches content (if not paywalled) and computes embedding.
+    Computes embedding using Title + Summary (avoiding full content to prevent OOM/Timeouts).
+    Returns: embedding_vector (list) or None
+    """
+    if paywalled or not summary:
+        return None
+        
+    client = get_llm_client()
+    if not client:
+        return None
+
+    # Use Summary instead of full content
+    # Fallback to empty string if None
+    text_part = summary or ""
+        
+    # Construct Input: Title + Summary
+    text_content = f"Title: {title or ''}\nContent: {text_part}"
+    
+    if not text_content.strip():
+        return None
+        
+    # Generate
+    return client.embed_text(text_content)
+

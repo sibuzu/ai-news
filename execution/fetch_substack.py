@@ -158,6 +158,10 @@ def fetch_substack_feeds(targets, skip_domains=None):
                 summary_text = summary_data.get("summary", "")
                 keywords_list = summary_data.get("keywords", []) 
 
+                # Generate Embedding
+                print("      Generating embedding...")
+                embedding_vector = llm.embed_text(f"Title: {title}\nContent: {text_content}", model="embeddinggemma:300m")
+
                 print(f"      Summary: n={len(summary_text)} {summary_text}")
 
                 # skip to write db if summary is empty
@@ -169,8 +173,8 @@ def fetch_substack_feeds(targets, skip_domains=None):
                 metadata = {"rss_source": feed_url, "blog_name": name, "note": note}
                 
                 cursor.execute("""
-                    INSERT INTO data (source, title, keywords, summary, url, hash, metadata, published_at)
-                    VALUES (%s, %s, %s, %s, %s, %s, %s, %s)
+                    INSERT INTO data (source, title, keywords, summary, url, hash, metadata, published_at, embedding)
+                    VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s)
                 """, (
                     "substack",
                     title,
@@ -179,7 +183,8 @@ def fetch_substack_feeds(targets, skip_domains=None):
                     link,
                     url_hash,
                     json.dumps(metadata),
-                    published_at
+                    published_at,
+                    embedding_vector
                 ))
                 print(f"      Saved to DB.")
 
