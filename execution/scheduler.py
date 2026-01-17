@@ -1,4 +1,5 @@
 import logging
+import os
 from datetime import datetime
 from apscheduler.schedulers.blocking import BlockingScheduler
 from execution.fetch_substack import fetch_substack_feeds
@@ -11,6 +12,33 @@ logging.basicConfig(
     level=logging.INFO,
     format='%(asctime)s - %(levelname)s - %(message)s'
 )
+
+def job_check_fetch():
+    now = datetime.now()
+    target_hours = [0, 8, 16]
+    state_file = "last_run.txt"
+
+    # 1. Determine which "window" we are currently in
+    # (e.g., if it's 09:00, we are in the "8:00" window)
+    current_window = max([h for h in target_hours if now.hour >= h] or [0])
+    today_date = now.strftime("%Y-%m-%d")
+    window_id = f"{today_date}_{current_window}"
+
+    # 2. Check if we already finished this window
+    last_run = ""
+    if os.path.exists(state_file):
+        with open(state_file, "r") as f:
+            last_run = f.read().strip()
+
+    if window_id != last_run:
+        logging.info(f"New window detected: {window_id}. Starting fetch...")
+        job_fetch_all()
+        
+        # 3. Mark as finished
+        with open(state_file, "w") as f:
+            f.write(window_id)
+    else:
+        logging.info(f"Job check at {now.strftime('%Y-%m-%d %H:%M:%S')}.")    
 
 def job_fetch_all():
     """
@@ -68,8 +96,15 @@ if __name__ == "__main__":
     
     # Schedule: Every 8 hours (00:00, 08:00, 16:00)
     # Cron format: minute=0, hour='0,8,16'
-    scheduler.add_job(job_fetch_all, 'cron', hour='0,8,16', minute=0, misfire_grace_time=3600, coalesce=True)
-    
+    # scheduler.add_job(job_fetch_all, 'cron', hour='0,8,16', minute=0, misfire_grace_time=3600, coalesce=True)
+    # Cron format: minute='*/15', hour='*', every 15 minutes
+    scheduler.add_job(
+        job_check_fetch, 
+        'cron', 
+        minute='*/15', 
+        misfire_grace_time=3600, 
+        coalesce=True
+    )
     logging.info("Scheduler started.")
     logging.info("Jobs scheduled at: 00:00, 08:00, 16:00 daily.")
     logging.info("Target Sequence: Substack -> Yahoo -> Google")
